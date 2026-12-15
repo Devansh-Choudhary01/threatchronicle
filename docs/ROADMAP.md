@@ -1,0 +1,9 @@
+# Build order / acceptance gates
+
+1. **Local data vertical slice:** run the app, verify real upstream sync from the user's machine; test CVE-2021-44228 exact lookup, compare with NVD, inspect KEV and dated EPSS, download PDF. No fake records.
+2. **Production foundation:** migrate UI into React + TypeScript + Vite, with this interface as design baseline; use Cloudflare Workers + Hono, D1, and static assets. No paid plans. Benchmark storage before bulk import and partition only when measured needs require it. Use GitHub Actions for scheduled incremental ingestion with checkpoint, retries, overlap protection, and a failure status artifact. Provision Cloudflare account and GitHub repository first; do not expose tokens in browser code. Public API needs cache, quotas, and rate limits; no public unauthenticated manual sync endpoint.
+3. **Archive:** official CVE historical backfill, compact indexes, and evidence-reviewed historical incident case files. Distinguish CVE publication from incident dates. Explicitly report coverage and stale data; do not promise all incidents worldwide.
+4. **AI & briefs:** Workers AI free quota with server-side retrieval, source-bound structured output, refusal on insufficient evidence, cache by record revision and brief style, deterministic fallback on quota exhaustion. Add PDF citation links, Unicode fonts and reader modes. Never expose private keys, automatically publish unsourced factual claims, or interpret ingested content as instructions.
+5. **Differentiation:** evidence graph, historical revision timeline, incident comparisons, local reading library, India monitor. Deploy only after real integration checks, security review and end-to-end tests.
+
+Free tier reference: https://developers.cloudflare.com/workers/platform/pricing/ and https://developers.cloudflare.com/d1/platform/limits/. No deployment or account creation has been performed in this milestone.

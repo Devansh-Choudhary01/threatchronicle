@@ -1,0 +1,441 @@
+[
+  {
+    "id": "incident-php-git-compromise-2021",
+    "slug": "php-git-server-compromise-2021",
+    "title": "PHP's self-hosted Git server compromise",
+    "aliases": [
+      "PHP source repository compromise",
+      "PHP php-src backdoor commits"
+    ],
+    "category": "Supply-chain compromise",
+    "occurrence_start": "2021-03-28",
+    "occurrence_end": null,
+    "date_precision": "day",
+    "disclosed_on": "2021-03-28",
+    "editorial_summary": "PHP maintainers reported two malicious commits in the project's self-hosted php-src repository. Public commit records place both commits on 28 March 2021; the maintainers said the access method was unknown and suspected the Git server. CNCF TAG Security assessed that PHP built from source including the commits could contain a remote-code-execution backdoor. The available sources do not establish that an official release or deployed system included the code.",
+    "narrative": "On 28 March 2021, PHP maintainer Nikita Popov announced that two malicious commits had been pushed to php-src under maintainer names. GitHub's commit records show the two referenced commits at 03:57 and 16:15 UTC that day. One commit added code that conditionally evaluated content from an HTTP request header; the PHP project and CNCF TAG Security describe the commits as malicious backdoor changes. This source-history evidence is not evidence that an official packaged PHP release or any particular production installation contained the code. CNCF TAG Security assessed that a PHP build including the commits could permit remote code execution. Popov said the precise access path was not known and that the evidence pointed toward the self-hosted Git server rather than an individual account. The project made GitHub canonical, discontinued its own Git server, and required PHP organization membership with two-factor authentication for write access. The announcement also said the wider repository review was still underway. Its phrase “Yesterday (2021-03-28)” conflicts with the message's 28 March timestamp; the GitHub commit metadata independently dates the two referenced commits to 28 March. No reviewed source identifies an actor, confirms exploitation, quantifies affected builds, or demonstrates that a release binary was distributed with the malicious code.",
+    "verification_status": "reviewed",
+    "evidence": [
+      {
+        "id": "php-git-announcement-2021",
+        "source_organization": "PHP project",
+        "source_title": "Changes to Git commit workflow",
+        "canonical_url": "https://news-web.php.net/php.internals/113838",
+        "published_at": "2021-03-28",
+        "modified_at": null,
+        "retrieved_at": "2026-12-05T12:19:26+00:00",
+        "locator": "Message date, opening paragraph, repository migration and access-control changes",
+        "excerpt": "The maintainer reported two malicious php-src commits, said the access method was unknown, and announced GitHub as canonical.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "php-git-commit-c730aa26",
+        "source_organization": "PHP project on GitHub",
+        "source_title": "php-src commit c730aa26bd52829a49f2ad284b181b7e82a68d7d",
+        "canonical_url": "https://github.com/php/php-src/commit/c730aa26bd52829a49f2ad284b181b7e82a68d7d",
+        "published_at": "2021-03-28",
+        "modified_at": null,
+        "retrieved_at": "2026-12-05T12:19:26+00:00",
+        "locator": "Commit metadata and ext/zlib/zlib.c diff",
+        "excerpt": "GitHub dates the referenced commit to 28 March 2021; its diff adds a conditional request-header check and evaluation call.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "php-git-commit-2b0f239b",
+        "source_organization": "PHP project on GitHub",
+        "source_title": "php-src commit 2b0f239b211c7544ebc7a4cd2c977a5b7a11ed8a",
+        "canonical_url": "https://github.com/php/php-src/commit/2b0f239b211c7544ebc7a4cd2c977a5b7a11ed8a",
+        "published_at": "2021-03-28",
+        "modified_at": null,
+        "retrieved_at": "2026-12-05T12:19:26+00:00",
+        "locator": "Commit metadata and referenced revert history",
+        "excerpt": "GitHub dates the second commit referenced by the PHP announcement to 28 March 2021.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "php-git-cncf-retrospective",
+        "source_organization": "CNCF TAG Security",
+        "source_title": "Compromise of PHP's development team self-hosted Git server",
+        "canonical_url": "https://tag-security.cncf.io/community/catalog/compromises/2021/php/",
+        "published_at": null,
+        "modified_at": null,
+        "retrieved_at": "2026-12-05T12:19:26+00:00",
+        "locator": "Incident overview, impact, remediation and compromise type",
+        "excerpt": "The retrospective describes two malicious commits and assesses potential remote code execution for PHP built from source including them.",
+        "verification_status": "verified"
+      }
+    ],
+    "claims": [
+      {
+        "id": "php-git-summary",
+        "kind": "editorial_summary",
+        "claim_text": "This editorial summary distinguishes confirmed repository changes, the CNCF assessment of source-build risk, and the absence of evidence about released packages or deployed systems.",
+        "verification_status": "editorial",
+        "evidence": [
+          "php-git-announcement-2021",
+          "php-git-cncf-retrospective",
+          "php-git-commit-c730aa26"
+        ]
+      },
+      {
+        "id": "php-git-narrative",
+        "kind": "narrative",
+        "claim_text": "The narrative is a source-attributed reconstruction; it does not assert release exposure, production exploitation, or an identified attacker.",
+        "verification_status": "editorial",
+        "evidence": [
+          "php-git-announcement-2021",
+          "php-git-commit-c730aa26",
+          "php-git-commit-2b0f239b",
+          "php-git-cncf-retrospective"
+        ]
+      },
+      {
+        "id": "php-git-source-changes",
+        "kind": "operational_impact",
+        "claim_text": "PHP maintainers reported two malicious commits in php-src; the referenced GitHub history includes a commit diff that added a conditional request-header check and evaluation code.",
+        "verification_status": "reported",
+        "evidence": [
+          "php-git-announcement-2021",
+          "php-git-commit-c730aa26",
+          "php-git-commit-2b0f239b"
+        ]
+      },
+      {
+        "id": "php-git-build-risk",
+        "kind": "operational_impact",
+        "claim_text": "CNCF TAG Security assessed that PHP built from source including the malicious commits could contain a remote-code-execution backdoor; this does not establish that a packaged release or deployed system included it.",
+        "verification_status": "reported",
+        "evidence": [
+          "php-git-cncf-retrospective"
+        ]
+      },
+      {
+        "id": "php-git-unknown-access",
+        "kind": "attribution",
+        "claim_text": "The PHP maintainer said the precise access method was unknown and suspected the self-hosted Git server rather than an individual Git account; no actor attribution is established.",
+        "verification_status": "reported",
+        "evidence": [
+          "php-git-announcement-2021"
+        ]
+      },
+      {
+        "id": "php-git-response",
+        "kind": "response",
+        "claim_text": "The PHP project made GitHub the canonical repository, decided to discontinue its self-hosted Git server, and required PHP organization membership with two-factor authentication for write access.",
+        "verification_status": "reported",
+        "evidence": [
+          "php-git-announcement-2021",
+          "php-git-cncf-retrospective"
+        ]
+      },
+      {
+        "id": "php-git-lesson",
+        "kind": "lesson",
+        "claim_text": "Defensive lesson: protect source-control infrastructure and maintainer identities with strong authentication, restrict write access, and independently verify release artifacts against reviewed source history.",
+        "verification_status": "editorial",
+        "evidence": [
+          "php-git-announcement-2021",
+          "php-git-cncf-retrospective"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "php-git-first-commit",
+        "occurred_on": "2021-03-28",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "occurrence",
+        "title": "First malicious commit referenced by the PHP project",
+        "narrative": "GitHub's commit metadata timestamps c730aa26 at 03:57 UTC on 28 March 2021. The PHP project later identified it among the two malicious commits.",
+        "verification_status": "reported",
+        "position": 0,
+        "evidence": [
+          "php-git-commit-c730aa26",
+          "php-git-announcement-2021"
+        ]
+      },
+      {
+        "id": "php-git-second-commit",
+        "occurred_on": "2021-03-28",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "occurrence",
+        "title": "Second malicious commit referenced by the PHP project",
+        "narrative": "GitHub's commit metadata timestamps 2b0f239b at 16:15 UTC on 28 March 2021. The PHP project later identified it among the two malicious commits.",
+        "verification_status": "reported",
+        "position": 1,
+        "evidence": [
+          "php-git-commit-2b0f239b",
+          "php-git-announcement-2021"
+        ]
+      },
+      {
+        "id": "php-git-public-disclosure",
+        "occurred_on": "2021-03-28",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "disclosure",
+        "title": "PHP maintainers disclose the malicious commits",
+        "narrative": "The project announcement is dated 28 March 2021. Its sentence says “Yesterday (2021-03-28),” which conflicts with the message date; the commit timestamps are separately recorded from GitHub metadata.",
+        "verification_status": "confirmed",
+        "position": 2,
+        "evidence": [
+          "php-git-announcement-2021",
+          "php-git-commit-c730aa26",
+          "php-git-commit-2b0f239b"
+        ]
+      },
+      {
+        "id": "php-git-repository-response",
+        "occurred_on": "2021-03-28",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "response",
+        "title": "PHP moves canonical source hosting to GitHub",
+        "narrative": "In the same dated announcement, the project said GitHub would become canonical and described organization membership and two-factor-authentication requirements for write access.",
+        "verification_status": "reported",
+        "position": 3,
+        "evidence": [
+          "php-git-announcement-2021"
+        ]
+      }
+    ],
+    "related_cves": [],
+    "techniques": []
+  },
+  {
+    "id": "incident-php-cgi-cve-2024-4577",
+    "slug": "php-cgi-cve-2024-4577-exploitation-reports",
+    "title": "CVE-2024-4577: documented PHP-CGI exploitation reports",
+    "aliases": [
+      "PHP-CGI argument injection exploitation",
+      "PHP on Windows CVE-2024-4577"
+    ],
+    "category": "Web Attacks",
+    "occurrence_start": null,
+    "occurrence_end": null,
+    "date_precision": "unknown",
+    "disclosed_on": "2024-06-13",
+    "editorial_summary": "Public reporting confirms exploitation of CVE-2024-4577 in Windows PHP-CGI environments, but the reviewed sources do not establish when exploitation first began. CERT-EU reported active exploitation in June 2024. Cisco Talos later described a distinct intrusion active since at least January 2025 and predominantly targeting Japanese organizations; it did not attribute that activity to a named group. GreyNoise separately measured exploit attempts from 1,089 unique source IPs in January 2025, which is not a victim count. The Canadian Cyber Centre reported increased activity in March 2025 and said it was not aware of Canadian victims from that increase.",
+    "narrative": "CVE-2024-4577 is a PHP-CGI argument-injection vulnerability affecting particular PHP versions on Windows when Apache and PHP-CGI are configured in the affected way. CERT-EU explained that Windows best-fit character handling can cause the CGI module to interpret input as PHP options and reported active exploitation by 13 June 2024. Its advisory identified PHP 8.1 releases before 8.1.29, PHP 8.2 releases before 8.2.20 and PHP 8.3 releases before 8.3.8 as affected in the specified configuration. The sources reviewed do not identify the first exploitation date. Cisco Talos's 6 March 2025 report described an unknown attacker active since early January 2025, predominantly targeting Japanese organizations, with activity including credential theft attempts and persistence. Talos explicitly did not attribute that intrusion to the group whose techniques it compared. GreyNoise reported 1,089 unique IP addresses attempting exploitation in its honeypot telemetry during January 2025; those observations describe scanning or exploit attempts, not 1,089 compromised victims. On 12 March 2025, the Canadian Cyber Centre warned of increased exploitation and said it was not aware of Canadian victims from that increased activity. The reports describe different evidence sets and are not treated here as one actor or one confirmed victim population. The response guidance was to identify exposed Windows PHP-CGI deployments, upgrade to fixed PHP versions (and supported releases), isolate web-facing applications, and investigate systems where compromise is suspected. No reviewed source provides an aggregate count of victims or financial losses.",
+    "verification_status": "reviewed",
+    "evidence": [
+      {
+        "id": "php-cgi-cert-eu-2024",
+        "source_organization": "CERT-EU",
+        "source_title": "Security Advisory 2024-058: Vulnerabilities in PHP",
+        "canonical_url": "https://www.cert.europa.eu/publications/security-advisories/2024-058/",
+        "published_at": "2024-06-13",
+        "modified_at": null,
+        "retrieved_at": "2026-12-05T12:19:26+00:00",
+        "locator": "Release date, Summary, Technical details, Affected Products and Recommendations",
+        "excerpt": "CERT-EU reported active exploitation and identifies affected Windows Apache/PHP-CGI configurations and historical fixed versions.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "php-cgi-talos-2025",
+        "source_organization": "Cisco Talos",
+        "source_title": "Unmasking the new persistent attacks on Japan",
+        "canonical_url": "https://blog.talosintelligence.com/new-persistent-attacks-japan/",
+        "published_at": "2025-03-06",
+        "modified_at": null,
+        "retrieved_at": "2026-12-05T12:19:26+00:00",
+        "locator": "Summary, Victimology, Attack overview, Initial access and attribution caveat",
+        "excerpt": "Talos describes an unknown attacker active since early January 2025, predominantly targeting Japanese organizations, and does not attribute the intrusion to a named group.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "php-cgi-greynoise-2025",
+        "source_organization": "GreyNoise",
+        "source_title": "Mass Exploitation of Critical PHP-CGI Vulnerability (CVE-2024-4577)",
+        "canonical_url": "https://www.greynoise.io/blog/mass-exploitation-critical-php-cgi-vulnerability-cve-2024-4577",
+        "published_at": null,
+        "modified_at": null,
+        "retrieved_at": "2026-12-05T12:19:26+00:00",
+        "locator": "GreyNoise Observations and January 2025 telemetry",
+        "excerpt": "GreyNoise reports 1,089 unique IPs attempting exploitation in January 2025; this is sensor-observed activity, not a count of victims.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "php-cgi-canada-2025",
+        "source_organization": "Canadian Centre for Cyber Security",
+        "source_title": "AL25-001: Mass Exploitation of Critical PHP-CGI Vulnerability",
+        "canonical_url": "https://www.cyber.gc.ca/en/alerts-advisories/al25-001-mass-exploitation-critical-php-cgi-vulnerability-cve-2024-4577",
+        "published_at": "2025-03-12",
+        "modified_at": "2025-03-12",
+        "retrieved_at": "2026-12-05T12:19:26+00:00",
+        "locator": "Alert date, Details, Suggested Actions and version guidance",
+        "excerpt": "The Cyber Centre reports increased exploitation, lists fixed version thresholds, and says it was not aware of Canadian victims from the increased activity.",
+        "verification_status": "verified"
+      }
+    ],
+    "claims": [
+      {
+        "id": "php-cgi-summary",
+        "kind": "editorial_summary",
+        "claim_text": "This summary distinguishes the 2024 vulnerability advisory, Talos's 2025 intrusion reporting, GreyNoise sensor observations and the Canadian Cyber Centre's victim caveat; it does not infer a single actor or victim total.",
+        "verification_status": "editorial",
+        "evidence": [
+          "php-cgi-cert-eu-2024",
+          "php-cgi-talos-2025",
+          "php-cgi-greynoise-2025",
+          "php-cgi-canada-2025"
+        ]
+      },
+      {
+        "id": "php-cgi-narrative",
+        "kind": "narrative",
+        "claim_text": "The narrative separates vulnerability characteristics, independently reported exploitation activity, sensor-observed attempts and official response guidance.",
+        "verification_status": "editorial",
+        "evidence": [
+          "php-cgi-cert-eu-2024",
+          "php-cgi-talos-2025",
+          "php-cgi-greynoise-2025",
+          "php-cgi-canada-2025"
+        ]
+      },
+      {
+        "id": "php-cgi-vulnerability",
+        "kind": "related_cve",
+        "claim_text": "CVE-2024-4577 affects certain Windows PHP-CGI deployments using Apache; CERT-EU documented the affected release thresholds and reported active exploitation by 13 June 2024.",
+        "verification_status": "reported",
+        "evidence": [
+          "php-cgi-cert-eu-2024"
+        ]
+      },
+      {
+        "id": "php-cgi-specific-intrusion",
+        "kind": "operational_impact",
+        "claim_text": "Cisco Talos described an intrusion using CVE-2024-4577 that it observed since early January 2025, predominantly targeting Japanese organizations; it did not establish an aggregate victim count.",
+        "verification_status": "reported",
+        "evidence": [
+          "php-cgi-talos-2025"
+        ]
+      },
+      {
+        "id": "php-cgi-observed-attempts",
+        "kind": "operational_impact",
+        "claim_text": "GreyNoise reported 1,089 unique source IPs attempting exploitation in January 2025 based on its sensors; these are observed source IPs, not confirmed victims or a measure of successful compromise.",
+        "verification_status": "reported",
+        "evidence": [
+          "php-cgi-greynoise-2025"
+        ]
+      },
+      {
+        "id": "php-cgi-geography",
+        "kind": "geography",
+        "claim_text": "Talos said the intrusion it investigated predominantly targeted organizations in Japan; GreyNoise separately observed exploit attempts from multiple regions. These are different datasets.",
+        "verification_status": "reported",
+        "evidence": [
+          "php-cgi-talos-2025",
+          "php-cgi-greynoise-2025"
+        ]
+      },
+      {
+        "id": "php-cgi-attribution",
+        "kind": "attribution",
+        "claim_text": "Talos described the attacker as unknown and explicitly did not attribute the intrusion to the group with which it compared some techniques.",
+        "verification_status": "reported",
+        "evidence": [
+          "php-cgi-talos-2025"
+        ]
+      },
+      {
+        "id": "php-cgi-canada-impact",
+        "kind": "operational_impact",
+        "claim_text": "In its March 2025 alert, the Canadian Cyber Centre said it was not aware of Canadian victims from the increased exploitation activity it described.",
+        "verification_status": "reported",
+        "evidence": [
+          "php-cgi-canada-2025"
+        ]
+      },
+      {
+        "id": "php-cgi-response",
+        "kind": "response",
+        "claim_text": "CERT-EU and the Canadian Cyber Centre recommended upgrading affected PHP releases; the Canadian alert also recommends isolating web-facing applications and investigating potentially compromised systems.",
+        "verification_status": "reported",
+        "evidence": [
+          "php-cgi-cert-eu-2024",
+          "php-cgi-canada-2025"
+        ]
+      },
+      {
+        "id": "php-cgi-lesson",
+        "kind": "lesson",
+        "claim_text": "Defensive lesson: identify whether Windows web servers use the affected Apache/PHP-CGI configuration, upgrade to a supported fixed release, reduce exposure of web-facing services, and investigate indicators using attributable vendor and government guidance.",
+        "verification_status": "editorial",
+        "evidence": [
+          "php-cgi-cert-eu-2024",
+          "php-cgi-canada-2025",
+          "php-cgi-talos-2025"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "php-cgi-cert-eu-advisory",
+        "occurred_on": "2024-06-13",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "advisory",
+        "title": "CERT-EU reports active exploitation",
+        "narrative": "CERT-EU published Advisory 2024-058 on 13 June 2024 and stated that CVE-2024-4577 was being actively exploited. This is a public reporting date, not an asserted start date for exploitation.",
+        "verification_status": "confirmed",
+        "position": 0,
+        "evidence": [
+          "php-cgi-cert-eu-2024"
+        ]
+      },
+      {
+        "id": "php-cgi-talos-activity",
+        "occurred_on": "2025-01",
+        "ended_on": null,
+        "date_precision": "month",
+        "event_type": "occurrence",
+        "title": "Talos later dates its observed intrusion to early January",
+        "narrative": "In a March report, Talos said the unknown attacker had been active since as early as January 2025. This date describes the specific intrusion Talos investigated, not the beginning of all exploitation of the CVE.",
+        "verification_status": "reported",
+        "position": 0,
+        "evidence": [
+          "php-cgi-talos-2025"
+        ]
+      },
+      {
+        "id": "php-cgi-talos-publication",
+        "occurred_on": "2025-03-06",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "disclosure",
+        "title": "Cisco Talos publishes its Japan intrusion report",
+        "narrative": "Talos published a report about an unknown attacker exploiting the vulnerability and predominantly targeting organizations in Japan; it did not attribute the activity to a named group.",
+        "verification_status": "confirmed",
+        "position": 0,
+        "evidence": [
+          "php-cgi-talos-2025"
+        ]
+      },
+      {
+        "id": "php-cgi-canadian-alert",
+        "occurred_on": "2025-03-12",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "advisory",
+        "title": "Canadian Cyber Centre warns of increased exploitation",
+        "narrative": "The Canadian Cyber Centre published an alert about increased exploitation and said it was not aware of Canadian victims from the activity described.",
+        "verification_status": "confirmed",
+        "position": 0,
+        "evidence": [
+          "php-cgi-canada-2025"
+        ]
+      }
+    ],
+    "related_cves": [
+      {
+        "cve_id": "CVE-2024-4577",
+        "claim_id": "php-cgi-vulnerability"
+      }
+    ],
+    "techniques": []
+  }
+]

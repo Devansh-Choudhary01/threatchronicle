@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" fill="none">
+  <defs>
+    <pattern id="paper" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 13.5h14" stroke="#9fbdad" stroke-opacity=".19"/></pattern>
+    <pattern id="diagonal" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M.5 0v7" stroke="#254e46" stroke-opacity=".62"/></pattern>
+  </defs>
+  <path fill="#dcdcc9" d="M0 0h960v420H0z"/><path fill="url(#paper)" d="M0 0h960v420H0z"/>
+  <g transform="translate(435 50)" stroke="#254e46">
+    <path d="M0 0h388v196H0zM-125 48h387v196h-387zM-238 112h386v196h-386z" stroke-width="1.4"/>
+    <path d="M-212 141h182v107h-182zM-92 77h182v104H-92zM27 29h182v106H27z" fill="url(#diagonal)"/>
+    <path d="M-238 211h600m-310-211v308m176-308v308M-192 20h548m-585 270h570" stroke-dasharray="2 5" opacity=".67"/>
+    <path d="M-220 272l123-122 86 39 109-115 101 70L355 26" stroke="#985329" stroke-width="3"/>
+    <g fill="#985329"><circle cx="-97" cy="150" r="4"/><circle cx="98" cy="74" r="4"/><circle cx="199" cy="144" r="4"/></g>
+    <path d="M270 131h88v20h-88zm0 29h61v20h-61z" fill="#254e46"/>
+  </g>
+  <path d="M32 20h896M32 400h896M32 30v32m896-32v32M32 358v32m896-32v32" stroke="#254e46" opacity=".7"/>
+</svg>

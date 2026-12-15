@@ -1,0 +1,209 @@
+{
+  "planHash": "121f2e4c204e706e5c07c358de7c06dde8190505d02f9aac1e854e9b52de2cc3",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-05T14:21:16.3272637Z",
+  "retryCount": 1,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "python-regression",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "test_cache_reuses_validated_response_and_invalidates_changed_evidence (test_ai.GroundedResearchTests.test_cache_reuses_validated_response_and_invalidates_changed_evidence) ... ok\r\ntest_cloudflare_chat_completion_shape_and_token_usage_are_normalized (test_ai.GroundedResearchTests.test_cloudflare_chat_completion_shape_and_token_usage_are_normalized) ... ok\r\ntest_daily_budget_falls_back_without_calling_provider (test_ai.GroundedResearchTests.test_daily_budget_falls_back_without_calling_provider) ... ok\r\ntest_equivalent_concurrent_requests_share_one_inference (test_ai.GroundedResearchTests.test_equivalent_concurrent_requests_share_one_inference) ... ok\r\ntest_evidence_links_reject_ip_literals_and_non_https_urls (test_ai.GroundedResearchTests.test_evidence_links_reject_ip_literals_and_non_https_urls) ... ok\r\ntest_fabricated_citations_are_rejected_and_fallback_is_used (test_ai.GroundedResearchTests.test_fabricated_citations_are_rejected_and_fallback_is_used) ... ok\r\ntest_missing_credentials_returns_labeled_source_summary (test_ai.GroundedResearchTests.test_missing_credentials_returns_labeled_source_summary) ... ok\r\ntest_prompt_injection_text_is_serialized_as_untrusted_data (test_ai.GroundedResearchTests.test_prompt_injection_text_is_serialized_as_untrusted_data) ... ok\r\ntest_provider_quota_failure_returns_disclosed_fallback (test_ai.GroundedResearchTests.test_provider_quota_failure_returns_disclosed_fallback) ... ok\r\ntest_public_research_api_returns_fallback_without_admin_token (test_ai.GroundedResearchTests.test_public_research_api_returns_fallback_without_admin_token) ... 127.0.0.1 - - [05/Dec/2026 19:48:08] \u0022GET /api/ai/status HTTP/1.1\u0022 200 -\r\n127.0.0.1 - - [05/Dec/2026 19:48:08] \u0022POST /api/ai/research HTTP/1.1\u0022 200 -\r\nok\r\ntest_published_incident_context_preserves_timeline_provenance (test_ai.GroundedResearchTests.test_published_incident_context_preserves_timeline_provenance) ... ok\r\ntest_unpublished_candidates_are_not_researchable (test_ai.GroundedResearchTests.test_unpublished_candidates_are_not_researchable) ... ok\r\ntest_v4_schema_migration_preserves_records_and_creates_verified_backup (test_ai.GroundedResearchTests.test_v4_schema_migration_preserves_records_and_creates_verified_backup) ... ok\r\ntest_empty (test_intelligence.Tests.test_empty) ... ok\r\ntest_epss (test_intelligence.Tests.test_epss) ... ok\r\ntest_failed_sync_not_success (test_intelligence.Tests.test_failed_sync_not_success) ... ok\r\ntest_kev_preserves_data_on_failure (test_intelligence.Tests.test_kev_preserves_data_on_failure) ... ok\r\ntest_normalize (test_intelligence.Tests.test_normalize) ... ok\r\ntest_nvd_checkpoint (test_intelligence.Tests.test_nvd_checkpoint) ... ok\r\ntest_nvd_failure_preserves_existing_cve (test_intelligence.Tests.test_nvd_failure_preserves_existing_cve) ... ok\r\ntest_search_upsert (test_intelligence.Tests.test_search_upsert) ... ok\r\ntest_unscored (test_intelligence.Tests.test_unscored) ... ok\r\ntest_admin_sync_requires_configured_bearer_token (test_phase2.PhaseTwo.test_admin_sync_requires_configured_bearer_token) ... ok\r\ntest_epss_batches_and_caches_missing_scores (test_phase2.PhaseTwo.test_epss_batches_and_caches_missing_scores) ... ok\r\ntest_epss_retries_rate_limited_batch (test_phase2.PhaseTwo.test_epss_retries_rate_limited_batch) ... ok\r\ntest_filter_validation (test_phase2.PhaseTwo.test_filter_validation) ... ok\r\ntest_import_resume (test_phase2.PhaseTwo.test_import_resume) ... ok\r\ntest_migration_backup_creation_and_verification_failures_block_migration (test_phase2.PhaseTwo.test_migration_backup_creation_and_verification_failures_block_migration) ... ok\r\ntest_migration_failure_is_recorded_and_recovers_from_verified_backup (test_phase2.PhaseTwo.test_migration_failure_is_recorded_and_recovers_from_verified_backup) ... ok\r\ntest_overview_exposes_coverage_and_storage (test_phase2.PhaseTwo.test_overview_exposes_coverage_and_storage) ... ok\r\ntest_page_limit_pauses_and_resumes (test_phase2.PhaseTwo.test_page_limit_pauses_and_resumes) ... ok\r\ntest_page_rollback (test_phase2.PhaseTwo.test_page_rollback) ... ok\r\ntest_paginated_import_is_idempotent (te\n\u2026[truncated]",
+        "durationMs": 15800
+      },
+      {
+        "name": "typecheck",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E threatchronicle-web@0.2.0 typecheck\r\n\u003E tsc --noEmit\r\n\r\n",
+        "durationMs": 18309
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E threatchronicle-web@0.2.0 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v4.1.12 D:/ThreatChronicle/apps/web\r\n\r\n\r\n Test Files  3 passed (3)\r\n      Tests  8 passed (8)\r\n   Start at  19:48:43\r\n   Duration  1.66s (transform 394ms, setup 0ms, import 1.33s, tests 221ms, environment 1ms)\r\n\r\n",
+        "durationMs": 5109,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 8,
+          "testsPassed": 8,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "production-build",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E threatchronicle-web@0.2.0 build\r\n\u003E tsc --noEmit \u0026\u0026 vite build\r\n\r\n\u001B[36mvite v7.3.8 \u001B[32mbuilding client environment for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u001B[33mnode_modules/zod/v4/core/util.js (400:0): A comment\r\n\r\n\u0022// Wrapped in a \u0060@__PURE__\u0060 IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on \u0060Number\u0060, so the bare object literal survived into every bundle.\u0022\r\n\r\nin \u0022node_modules/zod/v4/core/util.js\u0022 contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\u001B[39m\r\n\u001B[33mnode_modules/zod/v4/core/regexes.js (74:0): A comment\r\n\r\n\u0022/** Anchors a pattern source. The interpolation lives here rather than at the call site because\r\n * esbuild will not drop a \u0060@__PURE__\u0060 call whose own argument interpolates a variable, but it\r\n * will drop \u0060anchor(dateSource)\u0060. Keeping it inline pinned \u0060date\u0060 into every bundle. */\u0022\r\n\r\nin \u0022node_modules/zod/v4/core/regexes.js\u0022 contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\u001B[39m\r\n\u001B[32m\u2713\u001B[39m 3174 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\n\u001B[2mdist/\u001B[22m\u001B[32mindex.html                                                     \u001B[39m\u001B[1m\u001B[2m    0.58 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   0.37 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-vietnamese-wght-normal-CBcvBZtf.woff2             \u001B[39m\u001B[1m\u001B[2m   10.25 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-ext-wght-normal-DlzME5K_.woff2              \u001B[39m\u001B[1m\u001B[2m   11.23 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/ibm-plex-mono-latin-400-normal-CvHOgSBP.woff            \u001B[39m\u001B[1m\u001B[2m   13.14 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/source-serif-4-vietnamese-wght-normal-BsaNuasd.woff2    \u001B[39m\u001B[1m\u001B[2m   13.51 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/source-serif-4-vietnamese-wght-italic-D3EGHrWW.woff2    \u001B[39m\u001B[1m\u001B[2m   13.92 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2           \u001B[39m\u001B[1m\u001B[2m   14.71 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/source-serif-4-cyrillic-ext-wght-normal-DHTKMUil.woff2  \u001B[39m\u001B[1m\u001B[2m   18.11 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/source-serif-4-cyrillic-ext-wght-italic-y6hTrs-Y.woff2  \u001B[39m\u001B[1m\u001B[2m   18.35 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-cyrillic-wght-normal-DqGufNeO.woff2               \u001B[39m\u001B[1m\u001B[2m   18.75 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-greek-wght-normal-CkhJZR-_.woff2                  \u001B[39m\u001B[1m\u001B[2m   19.00 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/source-serif-4-greek-wght-normal-BpXpdlRW.woff2         \u001B[39m\u001B[1m\u001B[2m   20.18 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/source-serif-4-greek-wght-italic-CUp-f2uw.woff2         \u001B[39m\u001B[1m\u001B[2m   20.56 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2           \u001B[39m\u001B[1m\u001B[2m   25.96 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/source-serif-4-cyrillic-wght-italic-CRzqOTyj.woff2      \u001B[39m\u001B[1m\u001B[2m   34.97 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/source-serif-4-cyrillic-wght-normal-B1g8a0vD.woff2      \u001B[39m\u001B[1m\u001B[2m   36.51 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/source-serif-4-latin-ext-wght-normal-BVZ5su8S.woff2     \u001B[39m\u001B[1m\u001B[2m   42.21 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/source-serif-4-latin-ext-wght-italic-B_cmBfNX.woff2     \u001B[39m\u001B[1m\u001B[2m   44.42 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-latin-wght-normal-Dx4kXJAl.woff2                  \u001B[39m\u001B[1m\u001B[2m   48.26 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2         \u001B[39m\u001B[1m\u001B[2m   50.94 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/source-serif-4-latin-wght-italic-B-rCj6ir.woff2         \u001B[39m\u001B[1m\u001B[2m   51.58 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[32massets/inter-latin-ext-wght-normal-DO1Apj_S.woff2              \u001B[39m\u001B[1m\u001B[2m   85.07 kB\u001B[22m\u001B[1m\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[35massets/index-BO9m2rjs.css                                      \u001B[39m\u001B[1m\u001B[2m   51.45 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:  11.09 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/arrow-ri\n\u2026[truncated]",
+        "durationMs": 62381
+      },
+      {
+        "name": "fixture-browser-regression",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E threatchronicle-web@0.2.0 test:e2e\r\n\u003E playwright test\r\n\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:51] \u0022GET / HTTP/1.1\u0022 200 -\r\n\r\nRunning 7 tests using 1 worker\r\n\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:53] \u0022GET /vulnerabilities HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:53] \u0022GET /assets/index-CGte_JbA.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:53] \u0022GET /assets/index-BO9m2rjs.css HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:54] \u0022GET /mark.svg HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:54] \u0022GET /assets/Explorer-B9Qsj-i6.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:54] \u0022GET /assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:54] \u0022GET /assets/inter-latin-wght-normal-Dx4kXJAl.woff2 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:54] \u0022GET /assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:54] \u0022GET /api/cves?compact=1 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:54] \u0022GET /api/overview HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:54] \u0022GET /api/categories HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:54] \u0022GET /api/cves?compact=1\u0026severity=UNSCORED HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:55] \u0022GET /vulnerabilities?severity=UNSCORED\u0026view=list HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:55] \u0022GET /assets/index-CGte_JbA.js HTTP/1.1\u0022 304 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:55] \u0022GET /assets/index-BO9m2rjs.css HTTP/1.1\u0022 304 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:55] \u0022GET /assets/Explorer-B9Qsj-i6.js HTTP/1.1\u0022 304 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:55] \u0022GET /assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2 HTTP/1.1\u0022 304 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:55] \u0022GET /assets/inter-latin-wght-normal-Dx4kXJAl.woff2 HTTP/1.1\u0022 304 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:55] \u0022GET /assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2 HTTP/1.1\u0022 304 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:55] \u0022GET /api/cves?compact=1\u0026severity=UNSCORED HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:55] \u0022GET /api/overview HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:55] \u0022GET /api/categories HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:55] \u0022GET /api/cves?compact=1\u0026q=not\u002Bpresent\u0026severity=UNSCORED HTTP/1.1\u0022 200 -\r\n  ok 1 e2e\\fixture.spec.ts:2:1 \u203A explorer search, filter, pagination and persistent view (2.6s)\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:56] \u0022GET /cve/CVE-2099-4000 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:56] \u0022GET /assets/index-CGte_JbA.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:56] \u0022GET /assets/index-BO9m2rjs.css HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:56] \u0022GET /assets/AIResearchPanel-CPYBDoid.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:56] \u0022GET /assets/library-BlKWqgUF.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:56] \u0022GET /assets/Case-DX2laHxs.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:56] \u0022GET /assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:56] \u0022GET /assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:56] \u0022GET /assets/inter-latin-wght-normal-Dx4kXJAl.woff2 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:56] \u0022GET /mark.svg HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:57] \u0022GET /api/cves/CVE-2099-4000 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:57] \u0022GET /api/ai/status HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:57] \u0022GET /library HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:49:57] \u0022GET /assets/index-CGte_JbA.js HTTP/1.1\u0022 304 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:\n\u2026[truncated]",
+        "durationMs": 21786
+      },
+      {
+        "name": "real-archive-copy-browser-regression",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E threatchronicle-web@0.2.0 test:e2e\r\n\u003E playwright test\r\n\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:13] \u0022GET / HTTP/1.1\u0022 200 -\r\n\r\nRunning 8 tests using 1 worker\r\n\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:15] \u0022GET /api/overview HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:15] \u0022GET / HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:15] \u0022GET /assets/index-CGte_JbA.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:15] \u0022GET /assets/index-BO9m2rjs.css HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:15] \u0022GET /assets/Home-DwZAg-gT.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:15] \u0022GET /assets/incident-ByXec65L.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:15] \u0022GET /assets/arrow-right-ktfCn7bG.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:15] \u0022GET /mark.svg HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:15] \u0022GET /assets/source-serif-4-latin-wght-normal-DMe4EKeb.woff2 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:15] \u0022GET /assets/inter-latin-wght-normal-Dx4kXJAl.woff2 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:15] \u0022GET /assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:15] \u0022GET /api/incidents?after=2025-12-05\u0026limit=4\u0026page=1 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:15] \u0022GET /api/news?limit=6\u0026page=1\u0026sort=newest HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:16] \u0022GET /api/cves?compact=1\u0026important=1\u0026limit=4\u0026page=1\u0026sort=modified HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:16] \u0022GET /api/overview HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:16] \u0022GET /api/categories HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:16] \u0022GET /api/incidents?limit=6\u0026page=1 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:16] \u0022GET /assets/library-BlKWqgUF.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:16] \u0022GET /assets/external-link-Bbf5wN9V.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:16] \u0022GET /api/news/coverage HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:16] \u0022GET /assets/News-eTeU-0yO.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:16] \u0022GET /api/news?limit=6\u0026page=1\u0026sort=newest HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:16] \u0022GET /api/incidents?after=2025-12-05\u0026limit=4\u0026page=1 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:16] \u0022GET /api/incidents?limit=6\u0026page=1 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:17] \u0022GET /api/cves?compact=1\u0026important=1\u0026limit=4\u0026page=1\u0026sort=modified HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:17] \u0022GET /api/news/coverage HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:17] \u0022GET /api/overview HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:17] \u0022GET /assets/Case-DX2laHxs.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:17] \u0022GET /assets/AIResearchPanel-CPYBDoid.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:17] \u0022GET /api/cves/CVE-2021-44228 HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:17] \u0022GET /api/ai/status HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:17] \u0022GET /api/categories HTTP/1.1\u0022 200 -\r\n  ok 1 e2e\\archive.spec.ts:8:1 \u203A real archive dashboard, trends, search and case file (2.4s)\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:17] \u0022GET / HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:17] \u0022GET /assets/index-CGte_JbA.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:17] \u0022GET /assets/index-BO9m2rjs.css HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:17] \u0022GET /assets/Home-DwZAg-gT.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:17] \u0022GET /assets/incident-ByXec65L.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2026 19:50:17] \u0022GET /assets/arrow-right-ktfCn7bG.js HTTP/1.1\u0022 200 -\r\n[WebServer] 127.0.0.1 - - [05/Dec/2\n\u2026[truncated]",
+        "durationMs": 64231
+      },
+      {
+        "name": "vite-homepage-http",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\n\u003Chtml lang=\u0022en\u0022\u003E\u003Chead\u003E\n  \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n  \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\u003Cmeta charset=\u0022utf-8\u0022\u003E\u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1\u0022\u003E\u003Cmeta name=\u0022description\u0022 content=\u0022Evidence-led vulnerability research from a transparent local archive.\u0022\u003E\u003Cmeta name=\u0022theme-color\u0022 content=\u0022#101418\u0022\u003E\u003Ctitle\u003EThreatChronicle \u2014 Every vulnerability has a story\u003C/title\u003E\u003Clink rel=\u0022icon\u0022 href=\u0022/mark.svg\u0022\u003E\u003C/head\u003E\u003Cbody\u003E\u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\u003Cscript type=\u0022module\u0022 src=\u0022/src/main.tsx\u0022\u003E\u003C/script\u003E\u003C/body\u003E\u003C/html\u003E\n\n--- server output ---\n\r\n\u003E threatchronicle-web@0.2.0 dev\r\n\u003E vite --host 127.0.0.1 --port 5173\r\n\r\n\r\n  \u001B[32m\u001B[1mVITE\u001B[22m v7.3.8\u001B[39m  \u001B[2mready in \u001B[0m\u001B[1m1320\u001B[22m\u001B[2m\u001B[0m ms\u001B[22m\r\n\r\n  \u001B[32m\u279C\u001B[39m  \u001B[1mLocal\u001B[22m:   \u001B[36mhttp://127.0.0.1:\u001B[1m5173\u001B[22m/\u001B[39m\r\n",
+        "durationMs": 2949
+      }
+    ],
+    "executions": [
+      {
+        "source": "python-regression",
+        "resolvedExecutable": "C:\\WINDOWS\\py.EXE",
+        "args": [
+          "-3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "cwd": "D:\\ThreatChronicle",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "typecheck",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "typecheck"
+        ],
+        "cwd": "D:\\ThreatChronicle\\apps\\web",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "D:\\ThreatChronicle\\apps\\web",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "production-build",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "D:\\ThreatChronicle\\apps\\web",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "fixture-browser-regression",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "test:e2e"
+        ],
+        "cwd": "D:\\ThreatChronicle\\apps\\web",
+        "env": {
+          "TC_ARCHIVE_TEST": "0",
+          "TC_BROWSER_SYNC_NEWS": "0"
+        },
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "real-archive-copy-browser-regression",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "test:e2e"
+        ],
+        "cwd": "D:\\ThreatChronicle\\apps\\web",
+        "env": {
+          "TC_ARCHIVE_TEST": "1",
+          "TC_BROWSER_SYNC_NEWS": "0"
+        },
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "vite-homepage-http",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "5173"
+        ],
+        "cwd": "D:\\ThreatChronicle\\apps\\web",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

@@ -1,0 +1,945 @@
+[
+  {
+    "id": "incident-wannacry-2017",
+    "slug": "wannacry-2017",
+    "title": "WannaCry: a ransomware outbreak disrupts NHS services",
+    "aliases": [
+      "WannaCry",
+      "WannaCrypt",
+      "WCry"
+    ],
+    "category": "Ransomware",
+    "occurrence_start": "2017-05-12",
+    "occurrence_end": null,
+    "date_precision": "day",
+    "disclosed_on": "2017-05-12",
+    "editorial_summary": "WannaCry became a fast-moving ransomware outbreak on 12 May 2017. In England, the National Audit Office documented disruption across NHS trusts and primary-care organizations, cancelled appointments, and gaps in preparedness. This case file distinguishes the auditor's reported measurements from its estimates.",
+    "narrative": "CERT-In described WannaCry as ransomware that encrypted files and spread through a Windows SMB vulnerability; it advised applying Microsoft's MS17-010 security update. The UK National Audit Office later documented the effect on NHS services in England: hospital trusts and 603 primary-care and other NHS organizations were affected. It identified 6,912 cancelled appointments and estimated that the total exceeded 19,000; the full disruption and financial cost were not known. The cited material supports a concise account of the event, not a global victim total or a precise total-loss figure.",
+    "verification_status": "reviewed",
+    "evidence": [
+      {
+        "id": "wcry-cert-in-2017",
+        "source_organization": "Indian Computer Emergency Response Team",
+        "source_title": "CERT-In Advisory CIAD-2017-0024: Wannacry/WannaCrypt Ransomware - Critical Alert",
+        "canonical_url": "https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2017-0024&pageid=PUBVLNOTES02",
+        "published_at": "2017-05-13",
+        "modified_at": "2017-05-14",
+        "retrieved_at": "2026-12-04T17:17:15+00:00",
+        "locator": "Advisory header, Description, and Specific Countermeasures",
+        "excerpt": "Advisory describes WannaCry encryption and SMB-related spread, and recommends the MS17-010 update.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "wcry-nao-2017",
+        "source_organization": "UK National Audit Office",
+        "source_title": "Investigation: WannaCry cyber attack and the NHS",
+        "canonical_url": "https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/",
+        "published_at": "2017-10-27",
+        "modified_at": null,
+        "retrieved_at": "2026-12-04T17:17:15+00:00",
+        "locator": "Key findings: NHS impact, cancelled appointments, cost uncertainty, and lessons",
+        "excerpt": "The NAO records disruptions across hospitals and primary care in England.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "wcry-uk-attribution",
+        "source_organization": "UK Foreign Office",
+        "source_title": "Foreign Office Minister condemns North Korean actor for WannaCry attacks",
+        "canonical_url": "https://www.gov.uk/government/news/foreign-office-minister-condemns-north-korean-actor-for-wannacry-attacks",
+        "published_at": "2017-12-19",
+        "modified_at": null,
+        "retrieved_at": "2026-12-04T17:17:15+00:00",
+        "locator": "Ministerial statement",
+        "excerpt": "The UK government reported its assessment linking the outbreak to the Lazarus Group.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "wcry-nvd-cve-2017-0144",
+        "source_organization": "National Vulnerability Database",
+        "source_title": "CVE-2017-0144",
+        "canonical_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2017-0144",
+        "published_at": "2017-03-17",
+        "modified_at": "2026-08-14",
+        "retrieved_at": "2026-12-04T17:17:15+00:00",
+        "locator": "CVE record: description and Microsoft SMB vulnerability references",
+        "excerpt": "NVD identifies CVE-2017-0144 as a Microsoft Windows SMBv1 vulnerability.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "wcry-ms-review",
+        "source_organization": "Microsoft",
+        "source_title": "Ransomware 1H 2017 review",
+        "canonical_url": "https://www.microsoft.com/en-us/security/blog/2017/09/06/ransomware-1h-2017-review-global-outbreaks-reinforce-the-value-of-security-hygiene/",
+        "published_at": "2017-09-06",
+        "modified_at": null,
+        "retrieved_at": "2026-12-04T17:17:15+00:00",
+        "locator": "Lateral movement using exploits",
+        "excerpt": "Microsoft explicitly links WannaCrypt spread to CVE-2017-0144.",
+        "verification_status": "verified"
+      }
+    ],
+    "claims": [
+      {
+        "id": "wcry-summary",
+        "kind": "editorial_summary",
+        "claim_text": "The summary is an editorial synthesis of the cited CERT-In and NAO reporting; it is not AI-generated.",
+        "verification_status": "editorial",
+        "evidence": [
+          "wcry-cert-in-2017",
+          "wcry-nao-2017"
+        ]
+      },
+      {
+        "id": "wcry-narrative",
+        "kind": "narrative",
+        "claim_text": "The narrative distinguishes confirmed report findings from estimates and unknown totals.",
+        "verification_status": "editorial",
+        "evidence": [
+          "wcry-cert-in-2017",
+          "wcry-nao-2017"
+        ]
+      },
+      {
+        "id": "wcry-org",
+        "kind": "organization",
+        "claim_text": "The NAO recorded effects on NHS trusts and primary-care organizations in England.",
+        "verification_status": "reported",
+        "evidence": [
+          "wcry-nao-2017"
+        ]
+      },
+      {
+        "id": "wcry-sector",
+        "kind": "sector",
+        "claim_text": "Healthcare services, specifically the NHS in England.",
+        "verification_status": "confirmed",
+        "evidence": [
+          "wcry-nao-2017"
+        ]
+      },
+      {
+        "id": "wcry-geography",
+        "kind": "geography",
+        "claim_text": "The quantified impact in this case file is limited to England; no global victim count is asserted.",
+        "verification_status": "reported",
+        "evidence": [
+          "wcry-nao-2017"
+        ]
+      },
+      {
+        "id": "wcry-attribution",
+        "kind": "attribution",
+        "claim_text": "The UK government assessed North Korean actors known as the Lazarus Group were highly likely responsible.",
+        "verification_status": "reported",
+        "evidence": [
+          "wcry-uk-attribution"
+        ]
+      },
+      {
+        "id": "wcry-impact-trusts",
+        "kind": "operational_impact",
+        "claim_text": "NHS trusts experienced disruption across England, including organizations which shut down systems as a precaution.",
+        "verification_status": "reported",
+        "evidence": [
+          "wcry-nao-2017"
+        ]
+      },
+      {
+        "id": "wcry-impact-primary-care",
+        "kind": "operational_impact",
+        "claim_text": "The NAO reported that 603 primary-care and other NHS organizations were infected, including 595 GP practices.",
+        "verification_status": "reported",
+        "evidence": [
+          "wcry-nao-2017"
+        ]
+      },
+      {
+        "id": "wcry-appointments-observed",
+        "kind": "operational_impact",
+        "claim_text": "NHS England identified 6,912 cancelled appointments in the information it collected between 12 and 18 May; the collection did not cover every type of appointment.",
+        "verification_status": "reported",
+        "evidence": [
+          "wcry-nao-2017"
+        ]
+      },
+      {
+        "id": "wcry-appointments-estimate",
+        "kind": "operational_impact",
+        "claim_text": "The NAO reported an estimate of more than 19,000 cancelled appointments in total; this was an estimate, not a complete count.",
+        "verification_status": "reported",
+        "evidence": [
+          "wcry-nao-2017"
+        ]
+      },
+      {
+        "id": "wcry-cost-uncertainty",
+        "kind": "financial_impact",
+        "claim_text": "The NAO reported that the Department did not know the total cost of disruption to NHS services; no financial amount is asserted here.",
+        "verification_status": "reported",
+        "evidence": [
+          "wcry-nao-2017"
+        ]
+      },
+      {
+        "id": "wcry-response",
+        "kind": "response",
+        "claim_text": "CERT-In recommended applying Microsoft's MS17-010 security update; the NAO documented NHS response and recovery actions.",
+        "verification_status": "reported",
+        "evidence": [
+          "wcry-cert-in-2017",
+          "wcry-nao-2017"
+        ]
+      },
+      {
+        "id": "wcry-lessons",
+        "kind": "lesson",
+        "claim_text": "Editorial lesson: verify patch and firewall controls, rehearse incident communications, and maintain tested recovery plans. This synthesis is grounded in the NAO findings and CERT-In guidance.",
+        "verification_status": "editorial",
+        "evidence": [
+          "wcry-cert-in-2017",
+          "wcry-nao-2017"
+        ]
+      },
+      {
+        "id": "wcry-cve-claim",
+        "kind": "related_cve",
+        "claim_text": "Microsoft identified CVE-2017-0144 in its account of WannaCrypt propagation.",
+        "verification_status": "reported",
+        "evidence": [
+          "wcry-ms-review",
+          "wcry-nvd-cve-2017-0144"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "wcry-first-reports",
+        "occurred_on": "2017-05-12",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "occurrence",
+        "title": "Initial reports of the outbreak",
+        "narrative": "The NAO dates the start of the international outbreak to Friday 12 May.",
+        "verification_status": "reported",
+        "position": 0,
+        "evidence": [
+          "wcry-nao-2017"
+        ]
+      },
+      {
+        "id": "wcry-cert-advisory",
+        "occurred_on": "2017-05-13",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "advisory",
+        "title": "CERT-In issues its critical alert",
+        "narrative": "CERT-In issued the referenced advisory on 13 May and updated it on 14 May 2017.",
+        "verification_status": "confirmed",
+        "position": 0,
+        "evidence": [
+          "wcry-cert-in-2017"
+        ]
+      },
+      {
+        "id": "wcry-nao-report",
+        "occurred_on": "2017-10-27",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "source_publication",
+        "title": "The National Audit Office publishes its NHS investigation",
+        "narrative": "The NAO published its investigation and reported service impacts, estimates, areas of uncertainty, and preparedness findings.",
+        "verification_status": "confirmed",
+        "position": 0,
+        "evidence": [
+          "wcry-nao-2017"
+        ]
+      }
+    ],
+    "related_cves": [
+      {
+        "cve_id": "CVE-2017-0144",
+        "claim_id": "wcry-cve-claim"
+      }
+    ],
+    "techniques": []
+  },
+  {
+    "id": "incident-solarwinds-2020",
+    "slug": "solarwinds-compromise-2020",
+    "title": "SolarWinds: a software supply-chain compromise",
+    "aliases": [
+      "SolarWinds Compromise",
+      "SUNBURST",
+      "Solorigate"
+    ],
+    "category": "Supply-chain compromise",
+    "occurrence_start": "2019-08",
+    "occurrence_end": "2021-01",
+    "date_precision": "range",
+    "disclosed_on": "2020-12-17",
+    "editorial_summary": "The SolarWinds compromise abused a trusted Orion software distribution path. MITRE records activity first seen in August 2019 and last seen in January 2021; CISA's December 2020 advisory describes compromises affecting government, critical-infrastructure, and private-sector organizations. Public attribution and victim scope are presented as government assessments, not as unqualified certainty.",
+    "narrative": "CISA reported that a malicious Orion component entered the software lifecycle and was distributed through legitimate updates, while warning that Orion was not the only initial access vector. The MITRE ATT&CK campaign record describes a broader operation and states that approximately 18,000 customers received an affected Orion update, while a much smaller number experienced follow-on activity. The UK NCSC later assessed that Russia's Foreign Intelligence Service was responsible. These figures and attributions remain explicitly attributed to their sources; no total financial loss is established in this case file.",
+    "verification_status": "reviewed",
+    "evidence": [
+      {
+        "id": "solar-mitre-c0024",
+        "source_organization": "MITRE ATT&CK",
+        "source_title": "SolarWinds Compromise (Campaign C0024)",
+        "canonical_url": "https://attack.mitre.org/campaigns/C0024/",
+        "published_at": "2023-03-24",
+        "modified_at": "2026-07-31",
+        "retrieved_at": "2026-12-04T17:17:15+00:00",
+        "locator": "Campaign overview, First Seen, Last Seen, victim scope, and techniques",
+        "excerpt": "MITRE records the campaign as first seen in August 2019 and last seen in January 2021.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "solar-cisa-aa20-352a",
+        "source_organization": "U.S. Cybersecurity and Infrastructure Security Agency",
+        "source_title": "AA20-352A: Advanced Persistent Threat Compromise of Government Agencies, Critical Infrastructure, and Private Sector Organizations",
+        "canonical_url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/2b1b32d",
+        "published_at": "2020-12-17",
+        "modified_at": null,
+        "retrieved_at": "2026-12-04T17:17:15+00:00",
+        "locator": "Summary, Key Takeaways, and SolarWinds Orion Supply Chain Compromise",
+        "excerpt": "CISA describes Orion as one initial-access vector and notes additional vectors remained under investigation.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "solar-ncsc-attribution",
+        "source_organization": "UK National Cyber Security Centre",
+        "source_title": "UK and US call out Russia for SolarWinds compromise",
+        "canonical_url": "https://www.ncsc.gov.uk/news/uk-and-us-call-out-russia-for-solarwinds-compromise",
+        "published_at": "2021-04-15",
+        "modified_at": "2021-12-01",
+        "retrieved_at": "2026-12-04T17:17:15+00:00",
+        "locator": "Attribution statement",
+        "excerpt": "The NCSC assessed that the SVR was highly likely responsible for the compromise.",
+        "verification_status": "verified"
+      }
+    ],
+    "claims": [
+      {
+        "id": "solar-summary",
+        "kind": "editorial_summary",
+        "claim_text": "Editorial synthesis of the cited CISA, MITRE, and NCSC records; not AI-generated.",
+        "verification_status": "editorial",
+        "evidence": [
+          "solar-mitre-c0024",
+          "solar-cisa-aa20-352a",
+          "solar-ncsc-attribution"
+        ]
+      },
+      {
+        "id": "solar-narrative",
+        "kind": "narrative",
+        "claim_text": "Narrative differentiates CISA reporting, MITRE campaign data, and the NCSC attribution assessment.",
+        "verification_status": "editorial",
+        "evidence": [
+          "solar-mitre-c0024",
+          "solar-cisa-aa20-352a",
+          "solar-ncsc-attribution"
+        ]
+      },
+      {
+        "id": "solar-org",
+        "kind": "organization",
+        "claim_text": "SolarWinds Orion and public- and private-sector organizations that used the software are within the documented scope.",
+        "verification_status": "reported",
+        "evidence": [
+          "solar-mitre-c0024",
+          "solar-cisa-aa20-352a"
+        ]
+      },
+      {
+        "id": "solar-sector",
+        "kind": "sector",
+        "claim_text": "MITRE lists government, consulting, technology, telecommunications, and other organizations among victims.",
+        "verification_status": "reported",
+        "evidence": [
+          "solar-mitre-c0024"
+        ]
+      },
+      {
+        "id": "solar-geography",
+        "kind": "geography",
+        "claim_text": "MITRE describes reported victims in North America, Europe, Asia, and the Middle East.",
+        "verification_status": "reported",
+        "evidence": [
+          "solar-mitre-c0024"
+        ]
+      },
+      {
+        "id": "solar-attribution",
+        "kind": "attribution",
+        "claim_text": "The UK NCSC assessed that Russia's SVR was highly likely responsible; this is an official attribution assessment.",
+        "verification_status": "reported",
+        "evidence": [
+          "solar-ncsc-attribution",
+          "solar-mitre-c0024"
+        ]
+      },
+      {
+        "id": "solar-impact-updates",
+        "kind": "operational_impact",
+        "claim_text": "MITRE reports that about 18,000 Orion customers received an affected update, while a much smaller number were compromised through follow-on activity; no exact follow-on victim count is asserted.",
+        "verification_status": "reported",
+        "evidence": [
+          "solar-mitre-c0024",
+          "solar-cisa-aa20-352a"
+        ]
+      },
+      {
+        "id": "solar-response",
+        "kind": "response",
+        "claim_text": "CISA issued an alert describing the compromise and response actions; it cautioned that the Orion supply-chain path was not the only initial access vector.",
+        "verification_status": "confirmed",
+        "evidence": [
+          "solar-cisa-aa20-352a"
+        ]
+      },
+      {
+        "id": "solar-lessons",
+        "kind": "lesson",
+        "claim_text": "Editorial lesson: treat trusted software updates and identity systems as part of the security boundary, and investigate beyond the first known access vector.",
+        "verification_status": "editorial",
+        "evidence": [
+          "solar-cisa-aa20-352a",
+          "solar-mitre-c0024"
+        ]
+      },
+      {
+        "id": "solar-attack-relationship",
+        "kind": "attack_relationship",
+        "claim_text": "The campaign involved compromise of a software supply chain; MITRE maps this activity to the software supply-chain sub-technique.",
+        "verification_status": "reported",
+        "evidence": [
+          "solar-mitre-c0024",
+          "solar-cisa-aa20-352a"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "solar-first-seen",
+        "occurred_on": "2019-08",
+        "ended_on": null,
+        "date_precision": "month",
+        "event_type": "occurrence",
+        "title": "MITRE records the campaign's first-seen date",
+        "narrative": "MITRE's campaign record lists August 2019 as first seen; this is a campaign-recorded date, not a claim that every affected organization was compromised then.",
+        "verification_status": "reported",
+        "position": 0,
+        "evidence": [
+          "solar-mitre-c0024"
+        ]
+      },
+      {
+        "id": "solar-cisa-activity",
+        "occurred_on": "2020-03",
+        "ended_on": null,
+        "date_precision": "month",
+        "event_type": "occurrence",
+        "title": "CISA says compromises began at least by March 2020",
+        "narrative": "CISA's December alert says the observed compromise activity began at least as early as March 2020.",
+        "verification_status": "reported",
+        "position": 0,
+        "evidence": [
+          "solar-cisa-aa20-352a"
+        ]
+      },
+      {
+        "id": "solar-directive",
+        "occurred_on": "2020-12-13",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "response",
+        "title": "CISA issues Emergency Directive 21-01",
+        "narrative": "CISA's alert records the emergency directive ordering federal civilian agencies to disconnect affected devices.",
+        "verification_status": "confirmed",
+        "position": 0,
+        "evidence": [
+          "solar-cisa-aa20-352a"
+        ]
+      },
+      {
+        "id": "solar-public-advisory",
+        "occurred_on": "2020-12-17",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "disclosure",
+        "title": "CISA publishes the joint activity alert",
+        "narrative": "CISA published AA20-352A describing the compromise and public-sector response.",
+        "verification_status": "confirmed",
+        "position": 0,
+        "evidence": [
+          "solar-cisa-aa20-352a"
+        ]
+      },
+      {
+        "id": "solar-last-seen",
+        "occurred_on": "2021-01",
+        "ended_on": null,
+        "date_precision": "month",
+        "event_type": "campaign_record",
+        "title": "MITRE records the campaign's last-seen month",
+        "narrative": "MITRE lists January 2021 as last seen; this is the campaign record's bound, not a confirmed end date for every related investigation.",
+        "verification_status": "reported",
+        "position": 0,
+        "evidence": [
+          "solar-mitre-c0024"
+        ]
+      },
+      {
+        "id": "solar-official-attribution",
+        "occurred_on": "2021-04-15",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "attribution",
+        "title": "UK and US publicly attribute the activity to Russia's SVR",
+        "narrative": "The NCSC published its assessment that the SVR was highly likely responsible.",
+        "verification_status": "reported",
+        "position": 0,
+        "evidence": [
+          "solar-ncsc-attribution"
+        ]
+      }
+    ],
+    "related_cves": [],
+    "techniques": [
+      {
+        "technique_id": "T1195.002",
+        "name": "Compromise Software Supply Chain",
+        "relationship": "MITRE ATT&CK supply-chain relationship; this taxonomy link describes the documented campaign, not an incident severity score.",
+        "claim_id": "solar-attack-relationship"
+      }
+    ]
+  },
+  {
+    "id": "incident-colonial-pipeline-2021",
+    "slug": "colonial-pipeline-2021",
+    "title": "Colonial Pipeline: ransomware prompts a precautionary shutdown",
+    "aliases": [
+      "Colonial Pipeline cyber incident",
+      "DarkSide pipeline incident"
+    ],
+    "category": "Ransomware",
+    "occurrence_start": "2021-05-07",
+    "occurrence_end": "2021-05-13",
+    "date_precision": "range",
+    "disclosed_on": "2021-05-10",
+    "editorial_summary": "A ransomware incident affecting Colonial Pipeline's information-technology network led the company to shut down its pipeline system as a precaution. The U.S. Department of Energy records the shutdown on 7 May and restart on 13 May 2021. CISA and the FBI identified DarkSide ransomware and reported no indication at the time that operational-technology networks were directly affected.",
+    "narrative": "Colonial Pipeline shut down its pipeline system on 7 May 2021 in response to a ransomware attack. The Department of Energy describes the federal coordination that followed and records restart of the full system on 13 May. The CISA/FBI advisory identifies DarkSide ransomware against the company's IT network and notes no indication that OT networks were directly affected at the time; the company also proactively disconnected some OT systems for safety. This record does not infer a physical pipeline compromise, a quantified shortage, or a total financial loss.",
+    "verification_status": "reviewed",
+    "evidence": [
+      {
+        "id": "colonial-doe-2021",
+        "source_organization": "U.S. Department of Energy",
+        "source_title": "Colonial Pipeline Cyber Incident",
+        "canonical_url": "https://www.energy.gov/ceser/colonial-pipeline-cyber-incident",
+        "published_at": null,
+        "modified_at": "2021-06-28",
+        "retrieved_at": "2026-12-04T17:17:15+00:00",
+        "locator": "Incident overview, Federal Agency Actions, and Colonial Pipeline Status Updates",
+        "excerpt": "DOE records a system shutdown on 7 May and restart on 13 May 2021.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "colonial-cisa-aa21-131a",
+        "source_organization": "U.S. Cybersecurity and Infrastructure Security Agency and Federal Bureau of Investigation",
+        "source_title": "AA21-131A: DarkSide Ransomware",
+        "canonical_url": "https://www.cisa.gov/sites/default/files/publications/AA21-131A_Darkside_Ransomware.pdf",
+        "published_at": "2021-05-11",
+        "modified_at": null,
+        "retrieved_at": "2026-12-04T17:17:15+00:00",
+        "locator": "Joint advisory, pages 1 and 2",
+        "excerpt": "The joint advisory describes DarkSide ransomware on the company's IT network and no indication of direct OT impact at that time.",
+        "verification_status": "verified"
+      }
+    ],
+    "claims": [
+      {
+        "id": "colonial-summary",
+        "kind": "editorial_summary",
+        "claim_text": "Editorial synthesis of the DOE and joint CISA/FBI material; not AI-generated.",
+        "verification_status": "editorial",
+        "evidence": [
+          "colonial-doe-2021",
+          "colonial-cisa-aa21-131a"
+        ]
+      },
+      {
+        "id": "colonial-narrative",
+        "kind": "narrative",
+        "claim_text": "Narrative separates operational shutdown and restart from the advisory's contemporaneous assessment of OT impact.",
+        "verification_status": "editorial",
+        "evidence": [
+          "colonial-doe-2021",
+          "colonial-cisa-aa21-131a"
+        ]
+      },
+      {
+        "id": "colonial-org",
+        "kind": "organization",
+        "claim_text": "Colonial Pipeline Company is the affected pipeline operator described by DOE and the joint advisory.",
+        "verification_status": "confirmed",
+        "evidence": [
+          "colonial-doe-2021",
+          "colonial-cisa-aa21-131a"
+        ]
+      },
+      {
+        "id": "colonial-sector",
+        "kind": "sector",
+        "claim_text": "Energy transportation and pipeline operations.",
+        "verification_status": "confirmed",
+        "evidence": [
+          "colonial-doe-2021",
+          "colonial-cisa-aa21-131a"
+        ]
+      },
+      {
+        "id": "colonial-geography",
+        "kind": "geography",
+        "claim_text": "The U.S. pipeline company identified in the joint CISA/FBI advisory.",
+        "verification_status": "confirmed",
+        "evidence": [
+          "colonial-cisa-aa21-131a"
+        ]
+      },
+      {
+        "id": "colonial-attribution",
+        "kind": "attribution",
+        "claim_text": "The joint CISA/FBI advisory identifies DarkSide ransomware in the incident; this does not establish the individual operators' identities.",
+        "verification_status": "reported",
+        "evidence": [
+          "colonial-cisa-aa21-131a",
+          "colonial-doe-2021"
+        ]
+      },
+      {
+        "id": "colonial-impact",
+        "kind": "operational_impact",
+        "claim_text": "The company proactively shut down its pipeline system on 7 May and announced restart of the full system on 13 May 2021.",
+        "verification_status": "confirmed",
+        "evidence": [
+          "colonial-doe-2021"
+        ]
+      },
+      {
+        "id": "colonial-network-scope",
+        "kind": "operational_impact",
+        "claim_text": "CISA and the FBI reported DarkSide ransomware on the IT network and no indication at that time of direct impact to OT networks; some OT systems were disconnected as a safety precaution.",
+        "verification_status": "reported",
+        "evidence": [
+          "colonial-cisa-aa21-131a"
+        ]
+      },
+      {
+        "id": "colonial-response",
+        "kind": "response",
+        "claim_text": "DOE activated its Energy Response Organization to coordinate situational awareness, impact analysis, response support, and fuel-supply mitigation.",
+        "verification_status": "confirmed",
+        "evidence": [
+          "colonial-doe-2021"
+        ]
+      },
+      {
+        "id": "colonial-lessons",
+        "kind": "lesson",
+        "claim_text": "Editorial lesson: maintain IT/OT segmentation, tested manual controls, isolated backups, and rehearsed recovery procedures, consistent with the CISA/FBI advisory.",
+        "verification_status": "editorial",
+        "evidence": [
+          "colonial-cisa-aa21-131a"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "colonial-shutdown",
+        "occurred_on": "2021-05-07",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "occurrence",
+        "title": "Colonial Pipeline shuts down its system",
+        "narrative": "DOE states the company proactively shut down the pipeline system in response to a ransomware attack.",
+        "verification_status": "confirmed",
+        "position": 0,
+        "evidence": [
+          "colonial-doe-2021"
+        ]
+      },
+      {
+        "id": "colonial-fbi-notification",
+        "occurred_on": "2021-05-09",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "response",
+        "title": "FBI is notified of the network disruption",
+        "narrative": "The DOE page's linked FBI statement records notification on 9 May of a disruption that began on 7 May.",
+        "verification_status": "reported",
+        "position": 0,
+        "evidence": [
+          "colonial-doe-2021"
+        ]
+      },
+      {
+        "id": "colonial-attribution",
+        "occurred_on": "2021-05-10",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "attribution",
+        "title": "FBI identifies DarkSide ransomware",
+        "narrative": "DOE's official incident page records that the FBI confirmed DarkSide ransomware was responsible for the network compromise.",
+        "verification_status": "reported",
+        "position": 0,
+        "evidence": [
+          "colonial-doe-2021",
+          "colonial-cisa-aa21-131a"
+        ]
+      },
+      {
+        "id": "colonial-advisory",
+        "occurred_on": "2021-05-11",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "advisory",
+        "title": "CISA and FBI publish the DarkSide advisory",
+        "narrative": "The joint advisory provides incident context and defensive guidance for critical-infrastructure operators.",
+        "verification_status": "confirmed",
+        "position": 0,
+        "evidence": [
+          "colonial-cisa-aa21-131a"
+        ]
+      },
+      {
+        "id": "colonial-restart",
+        "occurred_on": "2021-05-13",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "recovery",
+        "title": "The full pipeline system restarts",
+        "narrative": "DOE records that Colonial Pipeline announced restart of the entire system and product delivery to all markets.",
+        "verification_status": "confirmed",
+        "position": 0,
+        "evidence": [
+          "colonial-doe-2021"
+        ]
+      }
+    ],
+    "related_cves": [],
+    "techniques": []
+  },
+  {
+    "id": "incident-moveit-2023",
+    "slug": "moveit-transfer-2023",
+    "title": "MOVEit Transfer: a mass data-theft campaign",
+    "aliases": [
+      "MOVEit breach",
+      "CL0P MOVEit campaign"
+    ],
+    "category": "Data theft",
+    "occurrence_start": "2023-05-27",
+    "occurrence_end": null,
+    "date_precision": "day",
+    "disclosed_on": "2023-06-07",
+    "editorial_summary": "CISA and the FBI reported that CL0P actors began exploiting a MOVEit Transfer vulnerability on 27 May 2023, using compromised internet-facing deployments to steal data. Their joint advisory links the campaign to CVE-2023-34362. The 7 June advisory date is the first retrieved joint public advisory used here, not a claim that no earlier vendor notice existed.",
+    "narrative": "The joint CISA/FBI advisory says that, according to open-source information, CL0P began exploiting the previously unknown CVE-2023-34362 on 27 May. It describes internet-facing MOVEit Transfer web applications being compromised and data stolen from underlying databases. NVD's record identifies the vulnerability and records in-the-wild exploitation during May and June 2023. The sources retrieved for this case do not establish a complete victim count, total financial loss, or a comprehensive geographic distribution; none is inferred.",
+    "verification_status": "reviewed",
+    "evidence": [
+      {
+        "id": "moveit-cisa-aa23-158a",
+        "source_organization": "U.S. Cybersecurity and Infrastructure Security Agency and Federal Bureau of Investigation",
+        "source_title": "AA23-158A: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability",
+        "canonical_url": "https://www.cisa.gov/sites/default/files/2023-06/aa23-158a-stopransomware-cl0p-ransomware-gang-exploits-moveit-vulnerability_7.pdf",
+        "published_at": "2023-06-07",
+        "modified_at": null,
+        "retrieved_at": "2026-12-04T17:17:15+00:00",
+        "locator": "Joint advisory, opening summary and ATT&CK table",
+        "excerpt": "CISA and the FBI report May 27 exploitation and data theft from MOVEit Transfer databases.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "moveit-cisa-bulletin",
+        "source_organization": "U.S. Cybersecurity and Infrastructure Security Agency",
+        "source_title": "#StopRansomware: CL0P Ransomware Gang Exploits CVE-2023-34362 MOVEit Vulnerability",
+        "canonical_url": "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/35ecb08",
+        "published_at": "2023-06-07",
+        "modified_at": null,
+        "retrieved_at": "2026-12-04T17:17:15+00:00",
+        "locator": "Summary and MOVEit Transfer vulnerability section",
+        "excerpt": "CISA's bulletin republishes the joint advisory and cites CVE-2023-34362.",
+        "verification_status": "verified"
+      },
+      {
+        "id": "moveit-nvd-cve-2023-34362",
+        "source_organization": "National Vulnerability Database",
+        "source_title": "CVE-2023-34362",
+        "canonical_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-34362",
+        "published_at": "2023-06-02",
+        "modified_at": "2026-06-17",
+        "retrieved_at": "2026-12-04T17:17:15+00:00",
+        "locator": "CVE record: description, publication date, and exploitation note",
+        "excerpt": "NVD records exploitation in the wild during May and June 2023.",
+        "verification_status": "verified"
+      }
+    ],
+    "claims": [
+      {
+        "id": "moveit-summary",
+        "kind": "editorial_summary",
+        "claim_text": "Editorial synthesis of the joint CISA/FBI advisory and NVD record; not AI-generated.",
+        "verification_status": "editorial",
+        "evidence": [
+          "moveit-cisa-aa23-158a",
+          "moveit-nvd-cve-2023-34362"
+        ]
+      },
+      {
+        "id": "moveit-narrative",
+        "kind": "narrative",
+        "claim_text": "Narrative preserves CISA's open-source qualification and avoids unverified victim or loss totals.",
+        "verification_status": "editorial",
+        "evidence": [
+          "moveit-cisa-aa23-158a",
+          "moveit-nvd-cve-2023-34362"
+        ]
+      },
+      {
+        "id": "moveit-org",
+        "kind": "organization",
+        "claim_text": "The advisory concerns Progress Software's MOVEit Transfer product and organizations using internet-facing deployments; a complete victim list is not asserted.",
+        "verification_status": "reported",
+        "evidence": [
+          "moveit-cisa-aa23-158a",
+          "moveit-nvd-cve-2023-34362"
+        ]
+      },
+      {
+        "id": "moveit-sector",
+        "kind": "sector",
+        "claim_text": "Managed file transfer software; the retrieved advisory does not establish a complete set of affected customer sectors.",
+        "verification_status": "reported",
+        "evidence": [
+          "moveit-cisa-aa23-158a"
+        ]
+      },
+      {
+        "id": "moveit-attribution",
+        "kind": "attribution",
+        "claim_text": "CISA and the FBI report that open-source information associates the campaign with CL0P, also known as TA505; this is shown as reported attribution.",
+        "verification_status": "reported",
+        "evidence": [
+          "moveit-cisa-aa23-158a",
+          "moveit-cisa-bulletin"
+        ]
+      },
+      {
+        "id": "moveit-impact",
+        "kind": "operational_impact",
+        "claim_text": "CISA and the FBI describe compromise of internet-facing MOVEit Transfer web applications and theft of data from underlying databases; they do not establish a total victim count in the cited opening summary.",
+        "verification_status": "reported",
+        "evidence": [
+          "moveit-cisa-aa23-158a"
+        ]
+      },
+      {
+        "id": "moveit-response",
+        "kind": "response",
+        "claim_text": "CISA and the FBI published a joint advisory on 7 June 2023; this is the first retrieved public advisory date in this case file, not necessarily the earliest vendor disclosure.",
+        "verification_status": "confirmed",
+        "evidence": [
+          "moveit-cisa-aa23-158a"
+        ]
+      },
+      {
+        "id": "moveit-lessons",
+        "kind": "lesson",
+        "claim_text": "Editorial lesson: inventory internet-facing software, apply vendor updates promptly, and review access to sensitive transfer systems, consistent with the advisory's defensive recommendations.",
+        "verification_status": "editorial",
+        "evidence": [
+          "moveit-cisa-aa23-158a"
+        ]
+      },
+      {
+        "id": "moveit-cve-claim",
+        "kind": "related_cve",
+        "claim_text": "CISA/FBI identify CVE-2023-34362 in their incident advisory; NVD provides the corresponding vulnerability record.",
+        "verification_status": "reported",
+        "evidence": [
+          "moveit-cisa-aa23-158a",
+          "moveit-nvd-cve-2023-34362"
+        ]
+      },
+      {
+        "id": "moveit-attack-relationship",
+        "kind": "attack_relationship",
+        "claim_text": "CISA's advisory maps the incident's exploitation of MOVEit Transfer to MITRE ATT&CK T1190, Exploit Public-Facing Application.",
+        "verification_status": "reported",
+        "evidence": [
+          "moveit-cisa-aa23-158a"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "id": "moveit-exploitation",
+        "occurred_on": "2023-05-27",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "occurrence",
+        "title": "CISA says exploitation began",
+        "narrative": "The joint advisory says open-source information placed the beginning of CL0P exploitation on 27 May 2023.",
+        "verification_status": "reported",
+        "position": 0,
+        "evidence": [
+          "moveit-cisa-aa23-158a",
+          "moveit-cisa-bulletin"
+        ]
+      },
+      {
+        "id": "moveit-nvd-record",
+        "occurred_on": "2023-06-02",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "source_publication",
+        "title": "NVD publishes the CVE-2023-34362 record",
+        "narrative": "NVD records publication of CVE-2023-34362. This is a vulnerability-record date, not a claim about the earliest incident disclosure.",
+        "verification_status": "confirmed",
+        "position": 0,
+        "evidence": [
+          "moveit-nvd-cve-2023-34362"
+        ]
+      },
+      {
+        "id": "moveit-cisa-advisory",
+        "occurred_on": "2023-06-07",
+        "ended_on": null,
+        "date_precision": "day",
+        "event_type": "disclosure",
+        "title": "CISA and the FBI publish the joint advisory",
+        "narrative": "The joint advisory describes the campaign and provides defensive recommendations.",
+        "verification_status": "confirmed",
+        "position": 0,
+        "evidence": [
+          "moveit-cisa-aa23-158a",
+          "moveit-cisa-bulletin"
+        ]
+      }
+    ],
+    "related_cves": [
+      {
+        "cve_id": "CVE-2023-34362",
+        "claim_id": "moveit-cve-claim"
+      }
+    ],
+    "techniques": [
+      {
+        "technique_id": "T1190",
+        "name": "Exploit Public-Facing Application",
+        "relationship": "CISA/FBI advisory mapping; included as a cited ATT&CK relationship.",
+        "claim_id": "moveit-attack-relationship"
+      }
+    ]
+  }
+]

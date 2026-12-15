@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300">
+  <defs><pattern id="ruling" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0v25" fill="none" stroke="#dbc190" opacity=".16"/></pattern></defs>
+  <path fill="#353329" d="M0 0h900v300H0z"/><path fill="url(#ruling)" d="M0 0h900v300H0z"/>
+  <g fill="none" stroke="#dace9d" stroke-width="2">
+    <path d="M92 183h208l58-58h207l58 58h185M190 226h152l44-44h147l44 44h131M189 74h119l43 43h197l43-43h119" opacity=".55"/>
+    <path d="M349 86h202v128H349zM374 110h152v80H374z" fill="#353329"/><path d="M402 134h96v32h-96z" fill="#dace9d" opacity=".55"/>
+    <circle cx="190" cy="226" r="7"/><circle cx="708" cy="226" r="7"/><circle cx="189" cy="74" r="7"/><circle cx="710" cy="74" r="7"/>
+  </g>
+</svg>
