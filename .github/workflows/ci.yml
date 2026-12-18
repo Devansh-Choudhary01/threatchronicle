@@ -43,6 +43,6 @@ jobs:
         with:
           fetch-depth: 0
       # Free for repositories owned by a personal account; an organization needs a GITLEAKS_LICENSE secret.
-      - uses: gitleaks/gitleaks-action@v2
+      - uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
