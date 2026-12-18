@@ -40,6 +40,7 @@ class PhaseTwo(unittest.TestCase):
     def _start_http_server(self):
         previous_calls=app_server.Handler.calls
         app_server.Handler.calls={name:deque() for name in ('read','lookup','sync')}
+        self.enterContext(patch.object(app_server.Handler,'visitor_calls',{}))
         self.addCleanup(setattr,app_server.Handler,'calls',previous_calls)
         self.enterContext(patch.object(app_server.Handler,'directory_root',app_server.WEB))
         self.enterContext(patch.object(app_server.Handler,'spa',False))
@@ -50,6 +51,55 @@ class PhaseTwo(unittest.TestCase):
         self.addCleanup(thread.join)
         self.addCleanup(httpd.shutdown)
         return 'http://127.0.0.1:'+str(httpd.server_port)
+
+    def test_publisher_images_allowed_over_https_only_without_referrer(self):
+        base=self._start_http_server()
+        with urlopen(base+'/',timeout=5) as response:
+            policy=response.headers['Content-Security-Policy']
+            self.assertEqual(response.headers['Referrer-Policy'],'no-referrer')
+        image=next(part.split() for part in policy.split(';') if part.split()[:1]==['img-src'])
+        self.assertIn('https:',image)
+        self.assertNotIn('http:',image)
+        self.assertNotIn('*',image)
+
+    def test_head_answers_app_routes_like_get(self):
+        base=self._start_http_server()
+        with patch.object(app_server.Handler,'spa',True):
+            for path in ('/','/vulnerabilities','/cve/CVE-2021-44228'):
+                with urlopen(Request(base+path,method='HEAD'),timeout=5) as response:
+                    self.assertEqual(response.status,200)
+                    self.assertEqual(response.read(),b'')
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(Request(base+'/not-a-page',method='HEAD'),timeout=5)
+        self.assertEqual(caught.exception.code,404)
+
+    def test_hardened_headers_and_control_characters_rejected(self):
+        base=self._start_http_server()
+        with urlopen(base+'/',timeout=5) as response:
+            self.assertEqual(response.headers['Server'].strip(),'ThreatChronicle')
+            self.assertEqual(response.headers['X-Frame-Options'],'DENY')
+            self.assertIn('geolocation=()',response.headers['Permissions-Policy'])
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(base+'/index.html%00',timeout=5)
+        self.assertEqual(caught.exception.code,400)
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(base+'/api/news?q=%00',timeout=5)
+        self.assertIn(caught.exception.code,(400,403))
+
+    def test_ai_post_accepts_local_dev_origin_and_refuses_other_sites(self):
+        base=self._start_http_server()
+        app_server.Handler.calls={name:deque() for name in ('read','lookup','sync','ai','research')}
+        body=json.dumps({'record_type':'cve','record_id':'CVE-2099-0001','task':'simple'}).encode()
+        def post(origin):
+            request=Request(base+'/api/ai/research',data=body,method='POST',
+                            headers={'Content-Type':'application/json','Origin':origin})
+            try:
+                with urlopen(request,timeout=5) as response:return response.status
+            except HTTPError as error:return error.code
+        self.assertNotEqual(post('http://127.0.0.1:5173'),403)
+        self.assertNotEqual(post('http://localhost:5173'),403)
+        self.assertEqual(post('https://evil.example'),403)
+        self.assertEqual(post('http://127.0.0.1:5174'),403)
 
     def test_phase_one_upgrade(self):
         record=i.normalize(fixture())
@@ -255,8 +305,18 @@ class PhaseTwo(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Production cannot use'):
                 i.validate_runtime_configuration()
         with patch.object(app_server.intel,'validate_runtime_configuration',return_value='production'):
-            with self.assertRaisesRegex(ValueError,'development server'):
-                app_server.validate_server_configuration()
+            with patch.dict(os.environ,{'TC_ENV':'production','TC_PUBLIC_HOSTS':'','TC_TRUSTED_PROXY_HEADER':'CF-Connecting-IP'}):
+                with self.assertRaisesRegex(ValueError,'TC_PUBLIC_HOSTS'):
+                    app_server.validate_server_configuration()
+            with patch.dict(os.environ,{'TC_ENV':'production','TC_PUBLIC_HOSTS':'localhost','TC_TRUSTED_PROXY_HEADER':'CF-Connecting-IP'}):
+                with self.assertRaisesRegex(ValueError,'TC_PUBLIC_HOSTS'):
+                    app_server.validate_server_configuration()
+            with patch.dict(os.environ,{'TC_ENV':'production','TC_PUBLIC_HOSTS':'threatchronicle.example.org','TC_TRUSTED_PROXY_HEADER':''}):
+                with self.assertRaisesRegex(ValueError,'TC_TRUSTED_PROXY_HEADER'):
+                    app_server.validate_server_configuration()
+            with patch.dict(os.environ,{'TC_ENV':'production','TC_PUBLIC_HOSTS':'threatchronicle.example.org',
+                                        'TC_TRUSTED_PROXY_HEADER':'CF-Connecting-IP','TC_OFFLINE':'0'}):
+                self.assertEqual(app_server.validate_server_configuration(),'production')
         with patch.dict(os.environ,{'TC_ADMIN_TOKEN':'short'}):
             with self.assertRaisesRegex(ValueError,'at least 32 characters'):
                 app_server.validate_server_configuration()
@@ -284,15 +344,15 @@ class PhaseTwo(unittest.TestCase):
             self.assertEqual(check.execute('SELECT COUNT(*) FROM cves').fetchone()[0],1)
         finally:check.close()
         backup_dir=Path(os.environ['TC_BACKUP_DIR'])
-        failed_backups=list(backup_dir.glob('*-pre-migration-v2-to-v6-*.sqlite3'))
+        failed_backups=list(backup_dir.glob(f'*-pre-migration-v2-to-v{i.SCHEMA_VERSION}-*.sqlite3'))
         self.assertEqual(len(failed_backups),1)
         failed_record=json.loads(Path(str(failed_backups[0])+'.migration.json').read_text(encoding='utf-8'))
         self.assertEqual(failed_record['status'],'failed')
         self.assertEqual(failed_record['backup_verification']['quick_check'],'ok')
         with i.connect() as db:
-            self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],6)
+            self.assertEqual(db.execute('PRAGMA user_version').fetchone()[0],i.SCHEMA_VERSION)
             self.assertEqual(db.execute('SELECT COUNT(*) FROM cves').fetchone()[0],1)
-        backups=list(backup_dir.glob('*-pre-migration-v2-to-v6-*.sqlite3'))
+        backups=list(backup_dir.glob(f'*-pre-migration-v2-to-v{i.SCHEMA_VERSION}-*.sqlite3'))
         self.assertEqual(len(backups),2)
         results=[json.loads(Path(str(path)+'.migration.json').read_text(encoding='utf-8')) for path in backups]
         self.assertEqual(sum(item['status']=='completed' for item in results),1)

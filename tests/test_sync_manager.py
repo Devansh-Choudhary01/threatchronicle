@@ -71,6 +71,49 @@ class SyncManagerTests(unittest.TestCase):
             self.assertEqual(self.run_jobs('kev', due=True, options=options), {})
             self.assertEqual(kev.call_count, 2)
 
+    def test_failed_jobs_retry_with_backoff_instead_of_waiting_a_full_interval(self):
+        options = manager.Options()
+        with patch.object(intel, 'sync_kev', side_effect=[URLError('down'), URLError('down'), 0]) as kev:
+            self.assertEqual(self.run_jobs('kev', due=True, options=options), {'kev': 'failed'})
+            self.assertEqual(manager.read_journal()['kev']['failures'], 1)
+            self.assertEqual(self.run_jobs('kev', due=True, options=options), {})
+            journal = manager.read_journal()
+            journal['kev']['finished_at'] = (datetime.now(timezone.utc)-timedelta(minutes=16)).isoformat()
+            manager.save_journal(journal)
+            self.assertEqual(self.run_jobs('kev', due=True, options=options), {'kev': 'failed'})
+            self.assertEqual(manager.read_journal()['kev']['failures'], 2)
+            journal = manager.read_journal()
+            journal['kev']['finished_at'] = (datetime.now(timezone.utc)-timedelta(minutes=16)).isoformat()
+            manager.save_journal(journal)
+            self.assertEqual(self.run_jobs('kev', due=True, options=options), {}, 'second retry waits 30 minutes')
+            journal['kev']['finished_at'] = (datetime.now(timezone.utc)-timedelta(minutes=31)).isoformat()
+            manager.save_journal(journal)
+            self.assertEqual(self.run_jobs('kev', due=True, options=options), {'kev': 'ok'})
+            self.assertEqual(manager.read_journal()['kev']['failures'], 0)
+            self.assertEqual(kev.call_count, 3)
+        row = {'status': 'failed', 'failures': 30}
+        self.assertEqual(manager.retry_minutes(row, 360), 360)
+        self.assertEqual(manager.retry_minutes({'status': 'ok'}, 360), 360)
+
+    def test_kev_details_requests_nvd_kev_flag_and_saves_every_page(self):
+        record = fixture()
+        second = json.loads(json.dumps(record))
+        second['cve']['id'] = 'CVE-2099-0002'
+        pages = [{'startIndex': 0, 'totalResults': 2, 'vulnerabilities': [record]},
+                 {'startIndex': 1, 'totalResults': 2, 'vulnerabilities': [second]}]
+        urls = []
+        def fake_get_json(url, headers=None):
+            urls.append(url)
+            return pages[len(urls) - 1]
+        with patch.object(intel, 'get_json', side_effect=fake_get_json), patch.object(intel, 'wait'):
+            self.assertEqual(self.run_jobs('kev-details'), {'kev-details': 'ok'})
+        self.assertTrue(all('?hasKev&resultsPerPage=2000&startIndex=' in url for url in urls), urls)
+        self.assertEqual([url.rsplit('=', 1)[1] for url in urls], ['0', '1'])
+        with intel.connect() as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM cves WHERE id IN (?,?)",
+                                        (record['cve']['id'], 'CVE-2099-0002')).fetchone()[0], 2)
+        self.assertIn('kev-details', manager.VULNERABILITY_JOBS)
+
     def test_offline_skips_network_and_old_archive_is_never_migrated(self):
         with patch.dict(os.environ, {'TC_OFFLINE':'1'}), patch.object(intel, 'sync_kev') as kev:
             self.assertEqual(self.run_jobs('kev', 'health'), {'kev':'skipped', 'health':'ok'})

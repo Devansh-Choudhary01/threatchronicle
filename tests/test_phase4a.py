@@ -30,7 +30,7 @@ class PhaseFourA(unittest.TestCase):
         }))
         self.enterContext(patch.object(intel,'DB',database))
         with intel.connect() as connection:
-            self.assertEqual(connection.execute('PRAGMA user_version').fetchone()[0],6)
+            self.assertEqual(connection.execute('PRAGMA user_version').fetchone()[0],intel.SCHEMA_VERSION)
 
     @staticmethod
     def catalog():
@@ -83,6 +83,37 @@ class PhaseFourA(unittest.TestCase):
         self.assertEqual(archive.incident_list(year='2023')['total'],1)
         self.assertEqual(archive.incident_list(category='unknown')['total'],0)
 
+    def test_listing_is_strictly_chronological_with_undated_cases_by_first_documented_date(self):
+        archive.seed_reviewed_catalog()
+        archive.seed_phase4c_reviewed_catalog()
+        def key(item):
+            return item['chronology_date']
+        newest=archive.incident_list(limit=50)['items']
+        oldest=archive.incident_list(limit=50,order='oldest')['items']
+        self.assertTrue(newest)
+        self.assertEqual([key(i) for i in newest],sorted((key(i) for i in newest),reverse=True))
+        self.assertEqual([key(i) for i in oldest],sorted(key(i) for i in oldest))
+        for item in newest:
+            if item['occurrence_start'] is None:
+                self.assertEqual(item['chronology_basis'],'first_documented')
+            else:
+                self.assertEqual(item['chronology_basis'],'occurrence')
+                self.assertTrue(item['chronology_date'].startswith(item['occurrence_start'][:7]))
+        years={row['year'] for row in archive.incident_coverage()['by_year']}
+        self.assertEqual(years,{key(i)[:4] for i in newest})
+        for year in years:
+            self.assertTrue(all(key(i).startswith(year) for i in archive.incident_list(year=year,limit=50)['items']))
+        with self.assertRaises(ValueError):
+            archive.incident_list(order='sideways')
+
+    def test_listing_names_the_organizations_that_document_each_case(self):
+        archive.seed_reviewed_catalog()
+        items={item['slug']:item for item in archive.incident_list(limit=50)['items']}
+        sources=items['wannacry-2017']['sources']
+        self.assertTrue(1<=len(sources)<=4)
+        self.assertEqual(len({source['organization'] for source in sources}),len(sources))
+        self.assertTrue(all(source['url'].startswith('https://') for source in sources))
+
     def test_invalid_source_urls_are_rejected(self):
         payload=self.catalog()[0]
         payload['evidence'][0]['canonical_url']='http://example.org/advisory'
@@ -108,11 +139,11 @@ class PhaseFourA(unittest.TestCase):
             connection.close()
         with patch.object(intel,'DB',database),patch.dict(os.environ,{'TC_DB':str(database)}):
             with intel.connect() as migrated:
-                self.assertEqual(migrated.execute('PRAGMA user_version').fetchone()[0],6)
+                self.assertEqual(migrated.execute('PRAGMA user_version').fetchone()[0],intel.SCHEMA_VERSION)
                 self.assertEqual(migrated.execute('SELECT description FROM cves WHERE id=?',
                     ('CVE-2017-0144',)).fetchone()[0],'Preserved source description')
                 self.assertEqual(migrated.execute('PRAGMA integrity_check').fetchone()[0],'ok')
-        backups=list(Path(os.environ['TC_BACKUP_DIR']).glob('legacy-v3-pre-migration-v3-to-v6-*.sqlite3'))
+        backups=list(Path(os.environ['TC_BACKUP_DIR']).glob(f'legacy-v3-pre-migration-v3-to-v{intel.SCHEMA_VERSION}-*.sqlite3'))
         self.assertEqual(len(backups),1)
         self.assertEqual(intel.verify_migration_backup(backups[0],3,{'cves':1,'imports':0})['integrity_check'],'ok')
 
@@ -175,6 +206,7 @@ class PhaseFourA(unittest.TestCase):
     def start_server(self):
         previous=server.Handler.calls
         server.Handler.calls={key:deque() for key in ('read','lookup','sync')}
+        self.enterContext(patch.object(server.Handler,'visitor_calls',{}))
         self.addCleanup(setattr,server.Handler,'calls',previous)
         self.enterContext(patch.object(server.Handler,'limits',{'read':240,'lookup':15,'sync':10}))
         self.enterContext(patch.object(server.Handler,'directory_root',server.WEB))

@@ -15,7 +15,9 @@ const taskLabels:Record<AIResearchTask,string>={
   article:'Concise article summary'
 }
 const statusReasons:Record<string,string>={
-  ai_disabled:'AI inference is disabled. The request will use stored evidence only.',
+  ai_disabled:'No AI model is set up yet, so answers quote the stored sources directly. Turn on a local model (Ollama) or Cloudflare Workers AI for written explanations.',
+  invalid_ollama_url:'The Ollama address must be on this computer (for example http://127.0.0.1:11434).',
+  offline:'Offline mode is on, so the cloud model is not used. Answers quote the stored sources.',
   unsupported_provider:'The configured AI provider is unsupported. Stored evidence remains available.',
   unsupported_model:'The configured model is not on the supported model list.',
   free_plan_not_confirmed:'AI is off until the operator confirms the account uses Cloudflare Workers Free.',
@@ -25,11 +27,12 @@ const statusReasons:Record<string,string>={
 const fallbackReasons:Record<string,string>={
   provider_quota_exhausted:'Cloudflare reported an unavailable quota or rate limit.',
   provider_credentials_or_access:'Cloudflare rejected the configured credentials or account access.',
-  provider_timeout:'The Cloudflare request timed out.',
-  provider_unavailable:'Cloudflare could not be reached.',
-  provider_error:'Cloudflare returned an error.',
-  provider_response_invalid:'Cloudflare returned an unsupported response.',
-  provider_response_too_large:'Cloudflare response exceeded the local size limit.',
+  provider_timeout:'The AI model took too long to answer.',
+  provider_unavailable:'The AI model could not be reached. If you use Ollama, make sure it is running.',
+  provider_model_missing:'The configured Ollama model is not installed. Run: ollama pull <model>.',
+  provider_error:'The AI model returned an error.',
+  provider_response_invalid:'The AI model returned an unsupported response.',
+  provider_response_too_large:'The AI response exceeded the local size limit.',
   model_output_invalid:'The model response did not match the required validated format.',
   fabricated_citation:'The model cited an evidence identifier not supplied by the server.',
   uncited_model_claim:'The model returned a claim without a validated source.',

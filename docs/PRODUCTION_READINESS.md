@@ -1,5 +1,11 @@
 # ThreatChronicle Production Readiness Audit
 
+## Public-access follow-up — 18 December 2026
+
+The server now has a production mode for running behind an HTTPS tunnel or same-machine proxy; it still binds only to loopback. Production mode answers only `TC_PUBLIC_HOSTS`, counts rate limits per visitor (from `TC_TRUSTED_PROXY_HEADER`, trusted only from a loopback peer) under whole-server ceilings, accepts AI posts only from the `https://` public origin, sends HSTS, removes `/api/sync` and `/api/admin/*`, and leaves syncs to a `sync.py due` timer. CI (tests, build, `npm audit`, gitleaks) and Dependabot files were added. See [DEPLOYMENT.md](DEPLOYMENT.md).
+
+**Verified:** 120 Python tests on Python 3.14 (8 new in `tests/test_public_access.py`), 28 frontend unit tests, and the production build. **Not verified:** any real host, domain, tunnel, Cloudflare rule, systemd unit or CI run; nothing has been deployed or pushed. Readiness remains **not ready for public production** until a host is chosen and the deployment check in DEPLOYMENT.md passes.
+
 ## Phase 4C follow-up — 5 December 2026
 
 The actual local database is now schema v6 at `data\intelligence.sqlite3`. The v5-to-v6 migration was backed up and verified, rehearsed on an isolated copy, then applied through the existing migration mechanism with provider synchronization disabled. All pre-existing table counts and row digests match the verified v5 backup; post-migration SQLite integrity checks passed. The two reviewed PHP investigations were published, leaving six published cases and 123 unreviewed candidates. A bounded one-shot news run stored 215 metadata-only headlines from seven enabled providers; five MSRC entries were deduplicated. Actual-app home/news/incident routes returned successfully. See [Phase 4C results](PHASE_4C_REPORT.md) for exact evidence and rollback instructions.

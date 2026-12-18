@@ -5,6 +5,7 @@ import AnnualCoverageChart from '../components/AnnualCoverageChart'
 import {TextShimmer} from '../components/TextShimmer'
 import {useOverview} from '../services/api'
 import {dateLabel,nfmt} from '../lib/evidence'
+import {SiteLogo} from '../components/Thumb'
 
 const providers:Record<string,[string,string]>={
   NVD:['NIST National Vulnerability Database','https://nvd.nist.gov/'],
@@ -25,7 +26,7 @@ export default function Sources(){
   return <><Heading label="Provenance" title="Data transparency">Provider status, synchronization history and the boundaries of local coverage.</Heading>
     <div className="section-title"><h2>Source ledger</h2><Button disabled={query.isFetching} onClick={()=>query.refetch()}><RefreshCw size={14}/>Refresh status</Button></div>
     {query.error&&<ErrorState error={query.error} retry={()=>query.refetch()}/>}
-    {o?<><p>{o.syncing?<TextShimmer>Recent synchronization is running.</TextShimmer>:'Showing the last committed source data.'}</p><div className="ledger">{o.sources.map(s=><article key={s.name}><div className="feed-top"><h3>{s.name}</h3><SourceStatus source={s}/></div>
+    {o?<><p>{o.syncing?<TextShimmer>Recent synchronization is running.</TextShimmer>:'Showing the last committed source data.'}</p><div className="ledger">{o.sources.map(s=><article key={s.name}><div className="feed-top"><h3 className="tc-titled"><SiteLogo site={providers[s.name]?.[1]} name={s.name}/>{s.name}</h3><SourceStatus source={s}/></div>
       <a href={providers[s.name]?.[1]} target="_blank" rel="noopener noreferrer">{providers[s.name]?.[0]||s.name} ↗</a>
       <dl><dt>Last attempt</dt><dd>{dateLabel(s.last_attempt,true)}</dd><dt>Last success</dt><dd>{dateLabel(s.last_success,true)}</dd><dt>Last successful count</dt><dd>{s.processed==null?'Unavailable':nfmt(s.processed)}</dd></dl><p>{s.detail}</p></article>)}</div>
     <section className="prose"><h2>Local coverage</h2><p>{nfmt(o.stats.indexed)} indexed records, {nfmt(o.stats.cvss_scored)} with CVSS scores, {nfmt(o.stats.epss_scored)} with EPSS scores, and {nfmt(o.stats.known_indexed)} matching the local KEV catalog. Publication dates span {dateLabel(o.coverage.earliest)} to {dateLabel(o.coverage.latest)}. {o.scope} These local counts are not global vulnerability totals.</p>

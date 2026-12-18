@@ -14,13 +14,14 @@ import history
 import incident_providers
 import intelligence as intel
 import news_archive
+import threat_map
 from sync_runtime import emit, error_fields
 
-INTERVALS = {'nvd': 120, 'kev': 360, 'epss': 1440, 'news': 30, 'incidents': 360,
-             'health': 1440, 'backup': 1440, 'history': 0}
+INTERVALS = {'nvd': 120, 'kev': 360, 'kev-details': 1440, 'epss': 1440, 'news': 30, 'incidents': 360,
+             'threatmap': 60, 'health': 1440, 'backup': 1440, 'history': 0}
 DEFAULT_JOBS = tuple(job for job, minutes in INTERVALS.items() if minutes)
-VULNERABILITY_JOBS = ('kev', 'nvd', 'epss')
-NETWORK_JOBS = {*VULNERABILITY_JOBS, 'news', 'incidents', 'history'}
+VULNERABILITY_JOBS = ('kev', 'kev-details', 'nvd', 'epss')
+NETWORK_JOBS = {*VULNERABILITY_JOBS, 'news', 'incidents', 'history', 'threatmap'}
 INCIDENT_PROVIDERS = ('CISA', *incident_providers.FEEDS)
 SOURCE_NAMES = {'nvd': 'NVD', 'kev': 'CISA KEV', 'epss': 'FIRST EPSS'}
 
@@ -73,12 +74,23 @@ def save_journal(journal):
         temporary.unlink(missing_ok=True)
 
 
+RETRY_MINUTES = 15
+
+
+def retry_minutes(row, minutes):
+    """A failed or partial run retries soon (15, 30, 60... minutes), never later than its interval."""
+    if row.get('status') not in ('failed', 'partial'):
+        return minutes
+    failures = max(1, int(row.get('failures') or 1))
+    return min(minutes, RETRY_MINUTES * 2 ** min(failures - 1, 8))
+
+
 def is_due(row, minutes, now, scope=None):
     if not minutes:
         return False
     if not row or row.get('scope') != scope or row.get('status') in ('running', 'interrupted'):
         return True
-    return datetime.fromisoformat(row['finished_at']) + timedelta(minutes=minutes) <= now
+    return datetime.fromisoformat(row['finished_at']) + timedelta(minutes=retry_minutes(row, minutes)) <= now
 
 
 def read_database():
@@ -172,8 +184,17 @@ def _dispatch(job, options, progress):
         return {'processed': intel.sync_nvd(options.days, max_windows=1)}
     if job == 'kev':
         return {'processed': intel.sync_kev()}
+    if job == 'kev-details':
+        return {'processed': intel.sync_kev_details()}
     if job == 'epss':
         return epss_bulk.sync_bulk()
+    if job == 'threatmap':
+        # Each external source keeps its own refresh interval inside the threat-map snapshot.
+        results = threat_map.refresh()
+        for source, outcome in results.items():
+            progress({'provider': threat_map.SOURCES[source]['name'],
+                      'status': outcome if outcome in ('ok', 'failed') else 'skipped'})
+        return results
     if job == 'health':
         return health_check()
     if job == 'backup':
@@ -253,6 +274,8 @@ def run_jobs(jobs, options=None, *, due=False, stop=None, report=emit, acquired=
                         row['state_error'] = error_fields(state_error)
             finally:
                 row.update(status=status, finished_at=intel.now())
+                row['failures'] = (int(previous.get('failures') or 0) + 1
+                                   if status in ('failed', 'partial') else 0)
                 if status == 'ok':
                     row['last_success'] = row['finished_at']
                 save_journal(journal)

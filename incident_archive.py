@@ -511,7 +511,32 @@ def _linked_evidence(connection, table, key_column, key):
     )]
 
 
-def incident_list(*, q='', category='', year='', sector='', after='', before='', cve='', page=1, limit=12):
+def _day_floor(expression):
+    """Earliest calendar day a year, month or day value can mean, so mixed precisions sort together."""
+    return (f"CASE length({expression}) WHEN 4 THEN {expression}||'-01-01' "
+            f"WHEN 7 THEN {expression}||'-01' ELSE {expression} END")
+
+
+# When the incident happened: its recorded occurrence start; for a case whose occurrence date
+# the sources leave unknown, the earliest dated event its sources record (shown as "first
+# documented", never as an occurrence date).
+CHRONOLOGY = (f"COALESCE({_day_floor('i.occurrence_start')},"
+              f"(SELECT MIN({_day_floor('e.occurred_on')}) FROM incident_timeline_events e WHERE e.incident_id=i.id),"
+              f"{_day_floor('i.disclosed_on')})")
+CHRONOLOGY_BASIS = ("CASE WHEN i.occurrence_start IS NOT NULL THEN 'occurrence' "
+                    "WHEN EXISTS(SELECT 1 FROM incident_timeline_events e WHERE e.incident_id=i.id) "
+                    "OR i.disclosed_on IS NOT NULL THEN 'first_documented' ELSE 'unknown' END")
+INCIDENT_ORDERS = {
+    'newest': f"CASE WHEN {CHRONOLOGY} IS NULL THEN 1 ELSE 0 END,{CHRONOLOGY} DESC,"
+              f"{_day_floor('COALESCE(i.occurrence_end,i.occurrence_start)')} DESC,i.slug",
+    'oldest': f"CASE WHEN {CHRONOLOGY} IS NULL THEN 1 ELSE 0 END,{CHRONOLOGY} ASC,"
+              f"{_day_floor('COALESCE(i.occurrence_end,i.occurrence_start)')} ASC,i.slug",
+}
+
+
+def incident_list(*, q='', category='', year='', sector='', after='', before='', cve='', page=1, limit=12, order='newest'):
+    if order not in INCIDENT_ORDERS:
+        raise ValueError('Invalid incident ordering')
     clauses = ["i.status='published'"]
     args = []
     if q:
@@ -526,7 +551,7 @@ def incident_list(*, q='', category='', year='', sector='', after='', before='',
         clauses.append(predicate)
         args.extend(values)
     if year:
-        clauses.append('substr(i.occurrence_start,1,4)=?')
+        clauses.append(f'substr({CHRONOLOGY},1,4)=?')
         args.append(year)
     if sector:
         term = '%' + sector.replace('!', '!!').replace('%', '!%').replace('_', '!_') + '%'
@@ -559,8 +584,9 @@ def incident_list(*, q='', category='', year='', sector='', after='', before='',
         total = connection.execute('SELECT COUNT(*) FROM incidents i' + where, args).fetchone()[0]
         rows = connection.execute(
             '''SELECT i.id,i.slug,i.title,i.category,i.occurrence_start,i.occurrence_end,
-            i.date_precision,i.disclosed_on,i.editorial_summary,i.verification_status,i.published_at,i.revision
-            FROM incidents i''' + where + ' ORDER BY i.occurrence_start DESC,i.slug LIMIT ? OFFSET ?',
+            i.date_precision,i.disclosed_on,i.editorial_summary,i.verification_status,i.published_at,i.revision,
+            ''' + CHRONOLOGY + ' AS chronology_date,' + CHRONOLOGY_BASIS + ''' AS chronology_basis
+            FROM incidents i''' + where + f' ORDER BY {INCIDENT_ORDERS[order]} LIMIT ? OFFSET ?',
             args + [limit, (page - 1) * limit]
         )
         items = [dict(row) for row in rows]
@@ -572,23 +598,35 @@ def incident_list(*, q='', category='', year='', sector='', after='', before='',
             item['related_cve_count'] = connection.execute(
                 'SELECT COUNT(*) FROM incident_related_cves WHERE incident_id=?', (item['id'],)
             ).fetchone()[0]
+            item['sources'] = _documenting_sources(connection, item['id'])
     return {'items': items, 'total': total, 'page': page, 'limit': limit}
+
+
+def _documenting_sources(connection, incident_id, limit=4):
+    """The organizations whose non-disputed evidence documents a case, most-cited first."""
+    rows = connection.execute(
+        '''SELECT source_organization AS organization,MIN(canonical_url) AS url,COUNT(*) AS documents
+        FROM incident_evidence WHERE incident_id=? AND verification_status!='disputed'
+        GROUP BY source_organization ORDER BY documents DESC,source_organization LIMIT ?''',
+        (incident_id, limit),
+    )
+    return [{'organization': row['organization'], 'url': row['url']} for row in rows]
 
 
 def incident_coverage():
     with intel.connect() as connection:
         total = connection.execute("SELECT COUNT(*) FROM incidents WHERE status='published'").fetchone()[0]
         by_year = [dict(row) for row in connection.execute(
-            '''SELECT substr(occurrence_start,1,4) AS year,COUNT(*) AS incidents
-            FROM incidents WHERE status='published' AND occurrence_start IS NOT NULL
-            GROUP BY substr(occurrence_start,1,4) ORDER BY year'''
+            f'''SELECT substr({CHRONOLOGY},1,4) AS year,COUNT(*) AS incidents
+            FROM incidents i WHERE i.status='published' AND {CHRONOLOGY} IS NOT NULL
+            GROUP BY 1 ORDER BY year'''
         )]
         categories = [dict(row) for row in connection.execute(
             '''SELECT category,COUNT(*) AS incidents FROM incidents
             WHERE status='published' GROUP BY category ORDER BY category'''
         )]
         bounds = connection.execute(
-            "SELECT MIN(occurrence_start),MAX(occurrence_start) FROM incidents WHERE status='published'"
+            f"SELECT MIN({CHRONOLOGY}),MAX({CHRONOLOGY}) FROM incidents i WHERE i.status='published'"
         ).fetchone()
     return {'published': total, 'by_year': by_year, 'categories': categories,
             'earliest': bounds[0], 'latest': bounds[1]}

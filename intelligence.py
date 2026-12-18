@@ -4,7 +4,7 @@ from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 from functools import wraps
 from pathlib import Path
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from sync_runtime import LOCK, RequestDeadline, SyncBusy, check_stop, guard, wait
@@ -18,7 +18,7 @@ EPSS = 'https://api.first.org/data/v1/epss'
 CVE_RE = re.compile(r'^CVE-[0-9]{4}-[0-9]{4,24}$')
 NVD_LOCK = threading.Lock()
 SCHEMA_LOCK = threading.Lock()
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
 
 def now(): return datetime.now(timezone.utc).isoformat(timespec='seconds')
 
@@ -394,6 +394,12 @@ def migrate(c,*,existing=True):
         PRIMARY KEY(item_id,category)
     );
     CREATE INDEX IF NOT EXISTS news_categories_value ON news_item_categories(category,item_id);
+    CREATE TABLE IF NOT EXISTS news_media(
+        item_id TEXT PRIMARY KEY REFERENCES news_items(id) ON DELETE CASCADE,
+        image_url TEXT CHECK(image_url IS NULL OR (length(image_url)<=2048 AND image_url LIKE 'https://%')),
+        origin TEXT NOT NULL CHECK(origin IN ('feed','page','none')),
+        checked_at TEXT NOT NULL
+    );
     '''
         for statement in schema.split(';'):
             if statement.strip():
@@ -497,7 +503,9 @@ def nvd(params):
             slot=max(time.time(), (row[0] if row else 0)+(0.7 if key else 6.2))
             c.execute("INSERT OR REPLACE INTO pacing VALUES('NVD',?)",(slot,))
         wait(max(0,slot-time.time()))
-        return get_json(NVD+'?'+urlencode(params), {'apiKey':key} if key else {})
+        # A None value is a bare flag such as NVD's documented `hasKev` parameter.
+        query='&'.join(urlencode({name:value}) if value is not None else quote(name,safe='') for name,value in params.items())
+        return get_json(NVD+'?'+query, {'apiKey':key} if key else {})
     with NVD_LOCK:
         return retry_request(fetch,provider='NVD',base_delay=6)
 
@@ -601,6 +609,19 @@ def sync_nvd(days=7, *, max_windows=None):
         windows+=1
         if max_windows is not None and windows>=max_windows:
             break
+    return count
+
+@exclusive_sync
+def sync_kev_details():
+    """Full NVD records for every CVE that NVD marks as in CISA's KEV catalog (one or two pages)."""
+    count=offset=0
+    while True:
+        check_stop()
+        rows,total=nvd_page(nvd({'hasKev':None,'resultsPerPage':2000,'startIndex':offset}),offset)
+        records=[normalize(x) for x in rows]
+        with connect() as c: save_cves(c,records)
+        count+=len(rows); offset+=len(rows)
+        if offset>=total: break
     return count
 
 EPSS_BATCH_SIZE=50
@@ -731,7 +752,12 @@ def lookup(id):
         except (OSError,ValueError,KeyError) as exc: state('FIRST EPSS','error',source_error(exc))
     return local_detail(id)
 
-SORTS={'published':'c.published DESC','oldest':'c.published ASC','modified':'c.modified DESC','score':'c.score DESC'}
+SORTS={'published':'c.published DESC','oldest':'c.published ASC','modified':'c.modified DESC','score':'c.score DESC',
+       # Relevance: exact ID, then ID prefix, then CISA KEV entries, then CVSS and recency. Uses stored fields only.
+       'relevance':"CASE WHEN c.id=? THEN 0 WHEN c.id LIKE ? ESCAPE '!' THEN 1 WHEN k.id IS NOT NULL THEN 2 ELSE 3 END,c.score IS NULL,c.score DESC,c.published DESC"}
+
+def _escape_like(value):
+    return value.replace('!','!!').replace('%','!%').replace('_','!_')
 
 def list_records(q='',severity='',known=False,page=1,limit=24,*,start='',end='',vendor='',product='',cwe='',category='',important=False,sort='published',compact=False):
     clauses=[]; args=[]
@@ -757,7 +783,9 @@ def list_records(q='',severity='',known=False,page=1,limit=24,*,start='',end='',
         base=' FROM cves c LEFT JOIN kev k ON k.id=c.id LEFT JOIN epss e ON e.id=c.id'+where
         total=c.execute('SELECT COUNT(*)'+base,args).fetchone()[0]
         order=' ORDER BY '+SORTS[sort]+',c.id LIMIT ? OFFSET ?'
-        page_args=args+[limit,(page-1)*limit]
+        needle=(q or '').strip().upper()
+        order_args=[needle,_escape_like(needle)+'%' if needle else ''] if sort=='relevance' else []
+        page_args=args+order_args+[limit,(page-1)*limit]
         if compact:
             rows=c.execute('SELECT c.id,c.published,c.modified,c.score,c.severity,substr(c.description,1,320) AS description,k.id IS NOT NULL AS known,e.payload AS epss_payload FROM cves c LEFT JOIN kev k ON k.id=c.id LEFT JOIN epss e ON e.id=c.id'+where+order,page_args)
             items=[]

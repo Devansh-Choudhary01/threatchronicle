@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react'
+import {useEffect,useMemo,useRef,useState,type ReactNode} from 'react'
 import {Link,useSearchParams} from 'react-router-dom'
 import {flexRender,getCoreRowModel,useReactTable,type ColumnDef} from '@tanstack/react-table'
 import {ChevronLeft,ChevronRight,LayoutList,Search,SlidersHorizontal,Table2} from 'lucide-react'
@@ -10,9 +10,16 @@ import {ResearchHeader} from '../components/ResearchDesign'
 import SeverityDistribution from '../components/SeverityDistribution'
 import Trend from '../components/Trend'
 
-const columns:ColumnDef<Summary>[]=[
-  {header:'Identifier',accessorKey:'id',cell:({row:{original:r}})=><Link className="code" to={'/cve/'+r.id}>{r.id}</Link>},
-  {header:'Description',accessorKey:'description',cell:info=>excerpt(String(info.getValue()),120)||'Unavailable'},
+/** Wraps each case-insensitive match of the search term in <mark>. */
+export function highlight(text:string,term:string):ReactNode{
+  const t=term.trim()
+  if(t.length<2)return text
+  const parts=text.split(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'))
+  return parts.map((part,i)=>i%2?<mark key={i}>{part}</mark>:part)
+}
+const columnsFor=(q:string):ColumnDef<Summary>[]=>[
+  {header:'Identifier',accessorKey:'id',cell:({row:{original:r}})=><Link className="code" to={'/cve/'+r.id}>{highlight(r.id,q)}</Link>},
+  {header:'Description',accessorKey:'description',cell:info=>highlight(excerpt(String(info.getValue()),120),q)||'Unavailable'},
   {header:'Severity',accessorKey:'severity',cell:info=><SeverityBadge value={String(info.getValue())}/>},
   {header:'CVSS',accessorKey:'score',cell:info=>info.getValue()===null?'Unavailable':String(info.getValue())},
   {header:'EPSS',id:'epss',cell:({row})=><span className="epss-value">{probability(row.original.epss?.score)}<small>{dateLabel(row.original.epss?.date)}</small></span>},
@@ -20,7 +27,8 @@ const columns:ColumnDef<Summary>[]=[
   {header:'Published',accessorKey:'published',cell:info=>dateLabel(info.getValue() as string)},
   {header:'Modified',accessorKey:'modified',cell:info=>dateLabel(info.getValue() as string)}
 ]
-function RecordTable({items}:{items:Summary[]}){
+function RecordTable({items,q}:{items:Summary[],q:string}){
+  const columns=useMemo(()=>columnsFor(q),[q])
   const table=useReactTable({data:items,columns,getCoreRowModel:getCoreRowModel()})
   return <div className="table-scroll" tabIndex={0} role="region" aria-label="Vulnerability results"><table><caption className="visually-hidden">Indexed vulnerability records and available source scores</caption><thead>{table.getHeaderGroups().map(group=><tr key={group.id}>{group.headers.map(h=><th scope="col" key={h.id}>{flexRender(h.column.columnDef.header,h.getContext())}</th>)}</tr>)}</thead>
   <tbody>{table.getRowModel().rows.map(row=><tr key={row.id}>{row.getVisibleCells().map(cell=><td key={cell.id}>{flexRender(cell.column.columnDef.cell,cell.getContext())}</td>)}</tr>)}</tbody></table></div>
@@ -46,18 +54,27 @@ export default function Explorer(){
     for(const [k,v] of Object.entries(fields)){if(v)next.set(k,v);else next.delete(k)}
     set(next,{replace})
   }
-  const records=useRecords(params)
+  const term=params.get('q')||''
+  const sort=params.get('sort')||(term?'relevance':'published')
+  const query=useMemo(()=>{const next=new URLSearchParams(params);if(!next.get('sort')&&term)next.set('sort','relevance');return next},[params,term])
+  const ranked=useRecords(query)
+  // An API started before "relevance" existed rejects it; fall back to the default order instead of failing.
+  const implicit=!params.get('sort')&&!!term
+  const fallback=useRecords(params,implicit&&!!ranked.error)
+  const records=implicit&&ranked.error?fallback:ranked
   const categories=useCategories()
   const overview=useOverview()
   const [showOverview,setShowOverview]=useState(()=>matchMedia('(min-width: 741px)').matches)
+  const [narrow,setNarrow]=useState(()=>!matchMedia('(min-width: 741px)').matches)
   useEffect(()=>{
     const desktop=matchMedia('(min-width: 741px)')
-    const resize=()=>setShowOverview(desktop.matches)
+    const resize=()=>{setShowOverview(desktop.matches);setNarrow(!desktop.matches)}
     desktop.addEventListener('change',resize)
     return ()=>desktop.removeEventListener('change',resize)
   },[])
   const p=params.get('q')||''
-  const list=params.get('view')==='list'
+  // Phones get the card list by default; the wide table only when asked for.
+  const list=params.get('view')?params.get('view')==='list':narrow
   const data=records.data
   const advanced=['start','end','vendor','product','cwe'] as const
   const stats=overview.data?.stats
@@ -65,7 +82,7 @@ export default function Explorer(){
   return <><ResearchHeader label="Vulnerability Explorer" title="Vulnerabilities">Search disclosures and filter indexed evidence by severity, exploitation status, date and affected product.</ResearchHeader>
     <section className="filter-panel" aria-label="Search filters"><div className="filter-row"><QueryInput key={p} initial={p} onSearch={q=>update({q},true)}/>
     <label>Severity<select value={params.get('severity')||''} onChange={e=>update({severity:e.target.value})}><option value="">All severities</option>{['CRITICAL','HIGH','MEDIUM','LOW','NONE','UNSCORED'].map(s=><option key={s}>{s}</option>)}</select></label>
-    <label>Sort by<select value={params.get('sort')||'published'} onChange={e=>update({sort:e.target.value})}>{[['published','Newest published'],['oldest','Oldest published'],['modified','Recently modified'],['score','Highest CVSS']].map(([v,t])=><option value={v} key={v}>{t}</option>)}</select></label>
+    <label>Sort by<select value={sort} onChange={e=>update({sort:e.target.value})}>{[['relevance','Best match'],['published','Newest published'],['oldest','Oldest published'],['modified','Recently modified'],['score','Highest CVSS']].map(([v,t])=><option value={v} key={v}>{t}</option>)}</select></label>
     <label>Category<select value={params.get('category')||''} onChange={e=>update({category:e.target.value})}><option value="">All categories</option>{categories.data?.vulnerabilities.map(row=><option key={row.category}>{row.category}</option>)}</select></label>
     <label>Year<select value={params.get('year')||''} onChange={e=>update({year:e.target.value})}><option value="">All years</option>{overview.data?.coverage.by_year.map(row=><option key={row.year} value={row.year}>{row.year}</option>)}</select></label>
     <label className="check"><input type="checkbox" checked={params.get('known')==='1'} onChange={e=>update({known:e.target.checked?'1':''})}/> KEV only</label>
@@ -79,6 +96,9 @@ export default function Explorer(){
         </form><Dialog.Close asChild><Button>Close filters</Button></Dialog.Close>
       </Dialog.Content></Dialog.Portal>
     </Dialog.Root></section>
+    <div className="results-bar" id="vulnerability-results"><span role="status">{data?nfmt(data.total)+' matching records':'Search results'}</span><div>{params.size>0&&<button className="text-btn" onClick={()=>set({})}>Reset</button>}<button className="icon" aria-label="Table view" aria-pressed={!list} onClick={()=>update({view:'table'})}><Table2/></button><button className="icon" aria-label="Editorial list view" aria-pressed={list} onClick={()=>update({view:'list'})}><LayoutList/></button></div></div>
+    {records.error?<ErrorState error={records.error} retry={()=>records.refetch()}/>:!data?<Loading/>:!data.items.length?<EmptyState title="No matching records" action={cveId.test(p.toUpperCase())&&<Link to={'/cve/'+p.toUpperCase()}>Look up {p.toUpperCase()} at NVD →</Link>}>Adjust the filters or search another term.</EmptyState>:list?<div className="feed">{data.items.map((r,index)=><VulnerabilityCard key={r.id} record={r} index={index}/>)}</div>:<RecordTable items={data.items} q={p}/>}
+    {data&&<div className="pager"><Button disabled={data.page<=1} onClick={()=>update({page:String(data.page-1)})}><ChevronLeft size={15}/>Previous</Button><span>Page {data.page} of {Math.max(1,Math.ceil(data.total/data.limit))}</span><Button disabled={data.page*data.limit>=data.total} onClick={()=>update({page:String(data.page+1)})}>Next<ChevronRight size={15}/></Button></div>}
     <details aria-label="Vulnerability archive overview" className="archive-overview" open={showOverview}
       onToggle={event=>setShowOverview(event.currentTarget.open)}>
       <summary>Archive overview and charts</summary>
@@ -98,8 +118,5 @@ export default function Explorer(){
         </section>
         <Trend trend={overview.data.trend}/>
       </div>:<Loading/>}
-    </details>
-    <div className="results-bar" id="vulnerability-results"><span role="status">{data?nfmt(data.total)+' matching records':'Search results'}</span><div>{params.size>0&&<button className="text-btn" onClick={()=>set({})}>Reset</button>}<button className="icon" aria-label="Table view" aria-pressed={!list} onClick={()=>update({view:''})}><Table2/></button><button className="icon" aria-label="Editorial list view" aria-pressed={list} onClick={()=>update({view:'list'})}><LayoutList/></button></div></div>
-    {records.error?<ErrorState error={records.error} retry={()=>records.refetch()}/>:!data?<Loading/>:!data.items.length?<EmptyState title="No matching records" action={cveId.test(p.toUpperCase())&&<Link to={'/cve/'+p.toUpperCase()}>Look up {p.toUpperCase()} at NVD →</Link>}>Adjust the filters or search another term.</EmptyState>:list?<div className="feed">{data.items.map((r,index)=><VulnerabilityCard key={r.id} record={r} index={index}/>)}</div>:<RecordTable items={data.items}/>}
-    {data&&<div className="pager"><Button disabled={data.page<=1} onClick={()=>update({page:String(data.page-1)})}><ChevronLeft size={15}/>Previous</Button><span>Page {data.page} of {Math.max(1,Math.ceil(data.total/data.limit))}</span><Button disabled={data.page*data.limit>=data.total} onClick={()=>update({page:String(data.page+1)})}>Next<ChevronRight size={15}/></Button></div>}</>
+    </details></>
 }

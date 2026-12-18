@@ -7,7 +7,8 @@ import {Tooltip} from '../components/Tooltip'
 import {useNews,useNewsCoverage,type NewsItem} from '../services/api'
 import {dateLabel} from '../lib/evidence'
 import {removeNews,savedNews,saveNews} from '../services/library'
-import {CoverArt,ResearchHeader} from '../components/ResearchDesign'
+import {ResearchHeader} from '../components/ResearchDesign'
+import {NewsThumb} from '../components/Thumb'
 
 function cleanExternalUrl(value:string){
   try{
@@ -25,13 +26,13 @@ function NewsCard({item,saved,onToggle,index}:{item:NewsItem,saved:boolean,onTog
       {saved?<BookmarkCheck aria-hidden="true"/>:<Bookmark aria-hidden="true"/>}
     </button>
   </Tooltip>
-  return <div className={index===0?'news-lead':'news-support'}>{index===0&&<CoverArt variant="news"/>}<ArticleCard index={index} publisher={item.publisher}
+  return <div data-tilt="4" className={'news-item '+(index===0?'news-lead':'news-support')}><NewsThumb image={item.image_url} site={item.canonical_url} publisher={item.publisher} variant={index===0?'lead':'card'}/><div className="news-item__body"><ArticleCard index={index} publisher={item.publisher}
     published={item.published_at?dateLabel(item.published_at,true):undefined}
     categories={item.categories}
     href={url||undefined}
     action={action}
     title={url?<>{item.title}<ExternalLink size={15} aria-label="Opens publisher site"/></>:item.title}/>
-    <small className="news-retrieval">Retrieved {dateLabel(item.retrieved_at,true)}</small></div>
+    <small className="news-retrieval">Retrieved {dateLabel(item.retrieved_at,true)}</small></div></div>
 }
 
 export default function News(){

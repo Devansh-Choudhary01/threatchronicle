@@ -1,0 +1,22 @@
+[Unit]
+Description=ThreatChronicle web server (loopback only; the public reaches it through the tunnel or proxy)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=threatchronicle
+Group=threatchronicle
+WorkingDirectory=/opt/threatchronicle
+EnvironmentFile=/etc/threatchronicle/production.env
+# Sync jobs run from threatchronicle-sync.timer, not inside the web server.
+ExecStart=/usr/bin/python3 server.py --port 8000 --no-sync
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/threatchronicle
+
+[Install]
+WantedBy=multi-user.target

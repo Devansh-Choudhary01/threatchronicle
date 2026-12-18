@@ -31,10 +31,10 @@ export async function generateBrief(r:CaseFile,format:Format){
   const references=(limit:number)=>links.slice(0,limit).map((a,i)=><Link style={s.link} key={a.url} src={a.url}>{i+1}. {excerpt(a.tags.join(', ')||'Reference',48)} · {excerpt(a.host+(detailed?new URL(a.url).pathname:''),detailed?110:42)}</Link>)
   const action=r.kev?.requiredAction||'Case-specific required action unavailable. Verify applicability and remediation against the cited vendor guidance.'
   const first=page(<><Text style={s.label}>{format.toUpperCase()} INTELLIGENCE BRIEF</Text><Text style={s.id}>{r.id}</Text><Text style={s.title}>{excerpt(titleFor(r),95)}</Text>
-    <View style={s.metric}><Text>CVSS {r.score??'unavailable'} · {r.severity}     |     CISA KEV {r.kev?'listed':'unconfirmed'}</Text>
+    <View style={s.metric}><Text>CVSS {r.score??'unavailable'} · {r.severity}     |     CISA KEV {r.kev?'listed':'unconfirmed'}{r.kev?.knownRansomwareCampaignUse?'     |     Ransomware use '+r.kev.knownRansomwareCampaignUse.toLowerCase():''}</Text>
     <Text>EPSS (30 days) {probability(r.epss?.score)} · Percentile {probability(r.epss?.percentile)} · {dateLabel(r.epss?.date)}</Text></View>
     <H>Source excerpt</H><Text>{excerpt(r.description,format==='essential'?440:760)||'No English description supplied.'}</Text>
-    <H>Disclosure milestones</H><Text>Published {dateLabel(r.published)} · Modified {dateLabel(r.modified)}{r.kev?' · KEV addition '+dateLabel(r.kev.dateAdded):''}</Text>
+    <H>Disclosure milestones</H><Text>Published {dateLabel(r.published)} · Modified {dateLabel(r.modified)}{r.kev?' · KEV addition '+dateLabel(r.kev.dateAdded):''}{r.kev?.dueDate?' · CISA due '+dateLabel(r.kev.dueDate):''}</Text>
     <H>Affected systems</H><Text>{excerpt([r.kev?.vendorProject,r.kev?.product].filter(Boolean).join(' · ')||products[0]||'No affected system supplied.',120)}{products.length?' · '+products.length+' NVD matches':''}</Text>
     <H>Defensive guidance</H><Text>{excerpt(action,265)}</Text><H>Primary sources</H>{references(3)}
     <Text style={s.label}>Generated {generated} · Deterministic source excerpts</Text></>)

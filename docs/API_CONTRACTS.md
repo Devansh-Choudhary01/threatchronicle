@@ -22,6 +22,14 @@ Response: `{"items":[...],"total":N,"page":N,"limit":N}`. Each list item include
 
 For overlap tests, a year or month covers its calendar span. The response preserves the original precision and never supplies a derived day as the occurrence date. The separate year filter still selects the stored occurrence-start year.
 
+### `GET /api/threat-map`
+
+Threat Map snapshot. No query parameters. Returns `sources` (each external source with status, last attempt, last success, refresh interval and terms), `archive_sources` (KEV and EPSS last success), `vulnerabilities` (CVEs added to CISA KEV in the last 90 days, top 10 ranked by EPSS, with totals), `malware` and `labels` (each with `source` and a plain-language `basis`), and `countries` (ISO 3166-1 alpha-2 code, name, counts of case files, ATT&CK campaigns, reported groups, FIRST teams, and whether a team's FIRST listing names a national role). Outside production a request also starts one background refresh of any due source; it never waits for it.
+
+### `GET /api/threat-map/countries/{ISO2}`
+
+Country dossier for an upper-case ISO alpha-2 code: published case files whose geography claims name the country (with summary, attribution and response claims and their evidence), ATT&CK campaigns whose description names it as a target, MISP/CFR groups listing it as a suspected victim, and FIRST member teams. Unknown or malformed codes return 404. Missing values are `null` or empty and are shown as not documented.
+
 ## Archive research endpoints
 
 - `GET /api/archive/cves/{id}` returns the existing CVE detail shape from the local archive only. A missing row returns 404.
@@ -36,6 +44,12 @@ For overlap tests, a year or month covers its calendar span. The response preser
 Accepts JSON up to 8 KiB with exactly `record_type`, `record_id`, `question` and `prior_turns`. Questions are limited to 500 characters. Up to three previous turns may be sent, with each excerpted answer limited to 600 characters. The server retrieves current stored evidence for an archived CVE or published investigation. Previous turns are untrusted conversational context and are never sources of citations. Successful responses use the existing research shape with `task=conversation` and `classification=ai-generated`. Neither questions nor answers are stored in a server cache or database. The daily usage ledger stores provider, model, task and timing metadata without message bodies.
 
 Returns 400 for invalid input, 404 for an unavailable record, 429 for throttling or quotas, and 503 for disabled inference, unavailable providers or unvalidated responses. The established fixed-task endpoint remains available for explicitly labeled source-based fallback. The client can cancel waiting; a provider request already sent may still complete within its deadline.
+
+### `POST /api/ai/quick`
+
+Same body and limits as `/api/ai/conversation`. Returns at once, without calling any model, a cited answer that quotes the parts of the stored record most related to the question (`classification=deterministic`, `fallback_reason=instant`). The research page shows it immediately and then adds the validated AI explanation from `/api/ai/conversation` when one is configured. Returns 400 for invalid input and 404 for an unavailable record.
+
+With a local Ollama model, the server loads the model at start, asks Ollama to keep it in memory for 30 minutes, sends a compact evidence registry (patch and advisory references first, at most eight references), and caps output length. Answers are validated against exactly the evidence the model received.
 
 ### `GET /api/incidents/coverage`
 

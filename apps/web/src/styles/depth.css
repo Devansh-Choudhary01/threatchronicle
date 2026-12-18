@@ -1,0 +1,235 @@
+/* ThreatChronicle depth layer: 3D tilt, layered hero scene, extruded bars and unfolding charts.
+   Everything degrades to flat, still UI for touch pointers and reduced motion. */
+
+/* ---------- 3D tilt (driven by components/Depth.tsx) ---------- */
+[data-tilt] {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  --gy: 50%;
+  position: relative;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 520ms var(--ease-out), box-shadow 300ms;
+  will-change: transform;
+}
+[data-tilt][data-tilting] { transition: transform 90ms linear, box-shadow 300ms; }
+[data-tilt]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx) var(--gy), color-mix(in srgb, var(--ink) 14%, transparent), transparent 55%);
+  opacity: 0;
+  transition: opacity 260ms;
+  mix-blend-mode: soft-light;
+}
+:root[data-theme="light"] [data-tilt]::before { background: radial-gradient(circle at var(--gx) var(--gy), rgba(255, 255, 255, 0.75), transparent 55%); mix-blend-mode: normal; }
+[data-tilt][data-tilting]::before { opacity: 1; }
+[data-tilt][data-tilting] { box-shadow: 0 24px 40px -22px color-mix(in srgb, #000 55%, transparent); z-index: 2; }
+
+/* Content floats above the card surface. */
+.hx-kpi[data-tilt] > *,
+.cx-tile[data-tilt] > *,
+.hx-case[data-tilt] > * { transform: translateZ(24px); }
+.hx-kpi[data-tilt] b,
+.cx-tile[data-tilt] strong { transform: translateZ(42px); }
+
+/* KPI strip becomes four separate floating tiles so each can tilt freely. */
+.hx-kpis { gap: 0.75rem; border: 0; background: none; overflow: visible; }
+.hx-kpi { border: 1px solid var(--line); border-radius: 10px; background: var(--glass); }
+/* Hover lifts combine with the tilt instead of replacing it. */
+.hx-case[data-tilt]:hover,
+:root[data-theme="light"] a.hx-card.hx-case[data-tilt]:hover { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-3px); }
+
+/* ---------- Hero: a layered 3D scene ---------- */
+.hx-hero { position: relative; isolation: isolate; }
+.hx-hero::before {
+  content: "";
+  position: absolute;
+  inset: -12% 0 -6% 30%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 50% at 30% 40%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+    radial-gradient(35% 45% at 70% 65%, color-mix(in srgb, var(--hot) 16%, transparent), transparent 70%);
+  filter: blur(30px);
+  animation: depth-aurora 18s ease-in-out infinite alternate;
+}
+:root[data-theme="light"] .hx-hero::before {
+  background:
+    radial-gradient(40% 50% at 30% 40%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+    radial-gradient(35% 45% at 70% 65%, color-mix(in srgb, var(--hot) 10%, transparent), transparent 70%);
+  filter: blur(40px) saturate(0.8);
+}
+@keyframes depth-aurora {
+  0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate3d(-4%, 3%, 0) scale(1.08) rotate(4deg); }
+  100% { transform: translate3d(3%, -2%, 0) scale(0.96) rotate(-3deg); }
+}
+
+.hx-map[data-tilt] { overflow: visible; }
+.hx-map[data-tilt] > svg { clip-path: inset(0 round 12px); }
+.hx-map[data-tilt]::before { border-radius: 12px; z-index: 4; }
+.hx-map .hx-map__rings { transform-box: fill-box; }
+.hx-map[data-tilt] .hx-map__node { transform: translate(-50%, -50%) translateZ(46px); }
+.hx-map[data-tilt] .hx-map__core { transform: translate(-50%, -50%) translateZ(78px); }
+.hx-map[data-tilt] figcaption { transform: translateZ(18px); }
+/* Idle drift so the scene feels alive before the pointer arrives. */
+.hx-map[data-tilt]:not([data-tilting]) { animation: depth-float 9s ease-in-out infinite; }
+@keyframes depth-float {
+  0%, 100% { transform: perspective(900px) rotateX(4deg) rotateY(-5deg); }
+  50% { transform: perspective(900px) rotateX(-3deg) rotateY(5deg); }
+}
+@keyframes depth-pop { from { opacity: 0; } to { opacity: 1; } }
+.hx-map[data-tilt] .hx-map__node { animation-name: depth-pop; }
+:root[data-theme="light"] .hx-map[data-tilt] .hx-map__core { animation: none; }
+
+/* ---------- Extruded 3D columns in the compact trend chart ---------- */
+.hx-trend { gap: 6px; padding: 8px 8px 0 0; }
+.hx-trend span {
+  position: relative;
+  opacity: 1;
+  border-radius: 0;
+  background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--bg)));
+}
+.hx-trend span::before,
+.hx-trend span::after { content: ""; position: absolute; pointer-events: none; }
+/* top face */
+.hx-trend span::before {
+  left: 0;
+  right: 0;
+  top: -5px;
+  height: 5px;
+  background: color-mix(in srgb, var(--accent) 60%, #fff);
+  transform: skewX(-45deg);
+  transform-origin: bottom left;
+}
+/* side face */
+.hx-trend span::after {
+  top: 0;
+  bottom: 0;
+  right: -5px;
+  width: 5px;
+  background: color-mix(in srgb, var(--accent) 55%, #000);
+  transform: skewY(-45deg);
+  transform-origin: top left;
+}
+.hx-trend:hover span:not(:hover):not(.is-active) { filter: saturate(0.4) brightness(0.8); }
+.hx-trend span:hover,
+.hx-trend span.is-active { filter: brightness(1.15); }
+:root[data-theme="light"] .hx-trend span { border-radius: 0; }
+
+/* ---------- Unfolding charts (components/ChartUnfold.tsx) ---------- */
+.unfold { position: relative; min-width: 0; }
+.unfold > section { height: 100%; }
+.unfold__open {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--soft);
+  font: 500 0.72rem/1 var(--mono);
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 150ms, border-color 150ms, color 150ms;
+}
+.unfold:hover .unfold__open,
+.unfold__open:focus-visible { opacity: 1; border-color: var(--accent); color: var(--accent); }
+.unfold:hover > section { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+/* Keep the header text clear of the button. */
+.unfold > section .hx-head { padding-right: 7.5rem; }
+
+.unfold__veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
+  backdrop-filter: blur(6px) saturate(1.1);
+  -webkit-backdrop-filter: blur(6px) saturate(1.1);
+  animation: depth-fade 260ms ease-out;
+}
+.unfold__veil.is-closing { animation: depth-fade 240ms ease-in reverse forwards; }
+.unfold__panel {
+  position: fixed;
+  z-index: 91;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 1rem 1.1rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.6), 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
+  animation: depth-unfold 560ms cubic-bezier(0.2, 0.9, 0.25, 1.1);
+}
+:root[data-theme="light"] .unfold__panel { box-shadow: 0 30px 70px -30px rgba(16, 20, 24, 0.35), 6px 6px 0 color-mix(in srgb, var(--hot) 30%, transparent); }
+.unfold__panel.is-closing { animation: depth-fold 260ms ease-in forwards; }
+.unfold__panel > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.unfold__panel h2 { margin-top: 0.15rem; font: 560 clamp(1.25rem, 2vw, 1.6rem)/1.2 var(--serif); }
+.unfold__close {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--raised);
+  color: var(--ink);
+  cursor: pointer;
+  flex: none;
+}
+.unfold__close:hover { border-color: var(--accent); }
+.unfold__body { min-height: 0; display: grid; }
+.unfold__tabs-wrap { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.5rem; min-height: 0; }
+.unfold__tabs { display: inline-flex; gap: 0.25rem; padding: 0.2rem; border: 1px solid var(--line); border-radius: 999px; justify-self: start; }
+.unfold__tabs button {
+  padding: 0.35rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--soft);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.unfold__tabs button[aria-selected="true"] { background: var(--accent); color: var(--bg); }
+.unfold__chart { width: 100%; height: 100%; min-height: 260px; }
+.unfold__note { color: var(--soft); font-size: 0.75rem; }
+@keyframes depth-unfold {
+  0% { opacity: 0; transform: perspective(1400px) rotateX(-62deg) scale(0.55); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: perspective(1400px) rotateX(0deg) scale(1); }
+}
+@keyframes depth-fold { to { opacity: 0; transform: perspective(1400px) rotateX(40deg) scale(0.7); } }
+@keyframes depth-fade { from { opacity: 0; } }
+
+/* ---------- Touch, small screens and reduced motion ---------- */
+@media (hover: none), (pointer: coarse) {
+  .hx-map[data-tilt]:not([data-tilting]) { animation-duration: 14s; }
+  .unfold__open { opacity: 1; }
+}
+@media (max-width: 600px) {
+  .hx-trend { gap: 4px; }
+  .hx-trend span::before { top: -3px; height: 3px; }
+  .hx-trend span::after { right: -3px; width: 3px; }
+  .unfold__panel { padding: 0.8rem; }
+  .unfold > section .hx-head { padding-right: 0; padding-top: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-tilt],
+  .hx-map[data-tilt]:not([data-tilting]) { transform: none; animation: none; transition: none; }
+  .hx-hero::before,
+  .unfold__panel,
+  .unfold__veil { animation: none; }
+  .unfold__panel.is-closing,
+  .unfold__veil.is-closing { animation: none; opacity: 0; }
+}
+.unfold__tabs-wrap--single { grid-template-rows: minmax(0, 1fr) auto; }

@@ -12,9 +12,10 @@ export const primaryLinks=[
   ['/','Home'],
   ['/vulnerabilities','Vulnerabilities'],
   ['/chronicle','Cyberattacks'],
-  ['/news','Cybersecurity News'],
+  ['/news','News'],
+  ['/threat-map','Threat Map'],
   ['/ai','Chronicle AI'],
-  ['/saved-articles','Saved Research']
+  ['/saved-articles','Saved']
 ] as const
 
 export const secondaryLinks=[
@@ -39,7 +40,7 @@ export function ResponsiveNavigation({theme,onToggleTheme,onSearch}:NavigationPr
   const toggle=useRef<HTMLButtonElement>(null)
 
   useEffect(()=>{
-    const query=window.matchMedia('(max-width: 1280px)')
+    const query=window.matchMedia('(max-width: 1080px)')
     const update=()=>setCompact(query.matches)
     update()
     query.addEventListener('change',update)

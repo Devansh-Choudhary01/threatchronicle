@@ -17,7 +17,7 @@ export default function Categories(){
       <button type="button" aria-pressed={tab==='incidents'} onClick={()=>setTab('incidents')}>Cyberattacks</button>
     </div>
     {query.error?<ErrorState error={query.error} retry={()=>query.refetch()}/>:!query.data?<Loading/>:
-      <div className="category-grid">{categories.map((row,index)=><BlurFade key={row.category} delay={Math.min(index*0.025,0.2)}>
+      <div className="category-grid">{categories.filter(row=>row.count>0).map((row,index)=><BlurFade key={row.category} delay={Math.min(index*0.025,0.2)}>
         <CategoryCard to={destination+encodeURIComponent(row.category)} title={row.category}
           count={row.count.toLocaleString()} caption={row.count===1?'record':'records'}/></BlurFade>)}</div>}
     {query.data&&!categories.some(row=>row.count>0)&&<EmptyState title="No categorized records yet">Categories are assigned only when supported by the available record evidence.</EmptyState>}

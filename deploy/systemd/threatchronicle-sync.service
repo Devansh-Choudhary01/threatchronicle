@@ -1,0 +1,19 @@
+[Unit]
+Description=ThreatChronicle scheduled synchronization (runs the jobs that are due)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=threatchronicle
+Group=threatchronicle
+WorkingDirectory=/opt/threatchronicle
+EnvironmentFile=/etc/threatchronicle/production.env
+# NVD, KEV, EPSS, news, incident discovery, health check and the daily verified backup, each on its own interval.
+ExecStart=/usr/bin/python3 sync.py --log-file /var/lib/threatchronicle/sync-events.jsonl due
+TimeoutStartSec=2h
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/threatchronicle

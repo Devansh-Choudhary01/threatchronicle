@@ -2645,7 +2645,7 @@ code {
   font-size: 0.9rem;
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 1080px) {
   .desk-nav {
     display: none;
   }
@@ -3272,7 +3272,7 @@ td {
 
 /* Compact navigation ------------------------------------------------------ */
 
-@media (max-width: 1280px) {
+@media (max-width: 1080px) {
   .desk-nav.open {
     gap: 0.15rem;
     border-bottom: 1px solid var(--line);

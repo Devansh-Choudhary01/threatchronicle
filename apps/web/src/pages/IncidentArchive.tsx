@@ -3,9 +3,10 @@ import {motion,useReducedMotion} from 'motion/react'
 import {ArrowRight,Search} from 'lucide-react'
 import {Loading,ErrorState,EmptyState} from '../components/ui'
 import {useCategories,useIncidentCoverage,useIncidents} from '../services/api'
-import {incidentDateRange} from '../lib/incident'
+import {incidentDate,incidentDateRange} from '../lib/incident'
 import {nfmt} from '../lib/evidence'
-import {caseCover,CoverArt,ResearchHeader} from '../components/ResearchDesign'
+import {ResearchHeader} from '../components/ResearchDesign'
+import {SourceMasthead} from '../components/Thumb'
 
 export default function IncidentArchive(){
   const [params,setParams]=useSearchParams()
@@ -15,6 +16,7 @@ export default function IncidentArchive(){
   const year=params.get('year')||''
   const sector=params.get('sector')||''
   const after=params.get('after')||''
+  const order=params.get('order')==='oldest'?'oldest':'newest'
   const page=Math.max(1,Number(params.get('page')||'1')||1)
   const coverage=useIncidentCoverage()
   const categories=useCategories()
@@ -24,6 +26,7 @@ export default function IncidentArchive(){
   if(year)request.set('year',year)
   if(sector.trim())request.set('sector',sector.trim())
   if(after)request.set('after',after)
+  if(order==='oldest')request.set('order','oldest')
   const records=useIncidents(request)
   const update=(key:string,value:string)=>{
     const next=new URLSearchParams(params)
@@ -54,20 +57,23 @@ export default function IncidentArchive(){
         <option value="">All years</option>{coverage.data?.by_year.map(row=>row.year&&<option key={row.year} value={row.year}>{row.year}</option>)}
       </select></label>
       <label>Sector<input type="search" maxLength={100} value={sector} onChange={event=>update('sector',event.target.value)} placeholder="e.g. healthcare"/></label>
+      <label>Order<select value={order} onChange={event=>update('order',event.target.value==='oldest'?'oldest':'')}>
+        <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+      </select></label>
       <label>Occurrence from<input type="date" value={after} onChange={event=>update('after',event.target.value)}/></label>
     </section>
     {records.error?<ErrorState error={records.error} retry={()=>records.refetch()}/>:!records.data?<Loading/>:
       !records.data.items.length?<EmptyState title="No incident case files match">Change the search or filters to broaden the archive query.</EmptyState>:
       <div className="incident-card-grid" aria-live="polite">
-        {records.data.items.map((item,index)=><motion.article key={item.id} className={'incident-card'+(index===0&&page===1?' lead-case':'')}
-          initial={reduceMotion?false:{opacity:0,y:7}} animate={{opacity:1,y:0}}
+        {records.data.items.map((item,index)=><motion.article key={item.id} data-tilt="4" className={'incident-card'+(index===0&&page===1?' lead-case':'')}
+          initial={reduceMotion?false:{opacity:0}} animate={{opacity:1}}
           transition={{duration:reduceMotion?0:.18,delay:reduceMotion?0:Math.min(index*.025,.15)}}>
-          <CoverArt variant={caseCover(item.category)}/>
-          <div className="incident-card-meta"><span>{index===0&&page===1?'Featured case · ':''}{item.category}</span><span>{incidentDateRange(item.occurrence_start,item.occurrence_end,item.date_precision)}</span></div>
+          <SourceMasthead sources={item.sources||[]} variant={index===0&&page===1?'lead':'card'}/>
+          <div className="incident-card-meta"><span>{index===0&&page===1?(order==='oldest'?'Earliest case · ':'Most recent case · '):''}{item.category}</span><span>{item.chronology_basis==='first_documented'&&item.chronology_date?'Occurrence date unknown · first documented '+incidentDate(item.chronology_date,'day'):incidentDateRange(item.occurrence_start,item.occurrence_end,item.date_precision)}</span></div>
           <h2><Link to={'/incidents/'+item.slug}>{item.title}</Link></h2>
           <p>{item.editorial_summary}</p>
           <div className="incident-card-footer">
-            <span>{item.related_cve_count} related CVEs · {item.verification_status} review</span>
+            <span>{item.related_cve_count===1?'1 related CVE':`${item.related_cve_count} related CVEs`} · {item.verification_status==='reviewed'?'Evidence reviewed':item.verification_status==='mixed'?'Mixed evidence':'Contested evidence'}</span>
             <Link aria-label={'Read '+item.title} to={'/incidents/'+item.slug}><ArrowRight size={17}/></Link>
           </div>
         </motion.article>)}

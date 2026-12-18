@@ -4,6 +4,7 @@ import {Minus,Plus,RotateCcw} from 'lucide-react'
 import {ResearchHeader} from '../components/ResearchDesign'
 import {Button,EmptyState,ErrorState,Loading} from '../components/ui'
 import {useEntities,useRelationships,type GraphNode} from '../services/api'
+import {QuickStart} from '../components/QuickStart'
 import {safeUrl} from '../lib/evidence'
 
 const labels={documented_case_link:'Documented case links',affected_product:'Affected product configurations',
@@ -60,7 +61,7 @@ export default function ThreatDNA(){
         <div className="workspace-actions"><Button disabled={searchPage<=1} onClick={()=>setSearchPage(searchPage-1)}>Previous</Button>
           <Button disabled={!entities.data?.has_more} onClick={()=>setSearchPage(searchPage+1)}>More entities</Button></div>
       </aside>
-      {!validKind?<EmptyState title="Choose a supported entity type"/>:!id?<EmptyState title="Choose an entity to explore"/>:graph.isError?<ErrorState error={graph.error} retry={()=>graph.refetch()}/>:
+      {!validKind?<EmptyState title="Choose a supported entity type"/>:!id?<QuickStart title="Trace relationships from a real record" cveHref={cve=>"/threat-dna?kind=cve&id="+cve} incidentHref={slug=>"/threat-dna?incident="+slug}/>:graph.isError?<ErrorState error={graph.error} retry={()=>graph.refetch()}/>:
         graph.data?<div className="dna-graph">
           <section className="workspace-panel" aria-label="Relationship diagram">
             <div className="workspace-actions graph-controls"><label>Relationship type<select value={type} onChange={event=>show(1,event.target.value)}>

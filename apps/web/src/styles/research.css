@@ -277,3 +277,12 @@
 @media (prefers-reduced-motion: reduce) {
   .filter-drawer { animation: none; }
 }
+
+/* Shown under the instant answer while the AI explanation is being written. */
+.research-upgrading { display: flex; align-items: center; gap: .5rem; margin: .6rem 0 0; color: var(--soft); font-size: .85rem; }
+.research-upgrading span { inline-size: .55rem; block-size: .55rem; border-radius: 50%; background: var(--accent); animation: research-pulse 1.1s ease-in-out infinite; flex: none; }
+@keyframes research-pulse { 0%, 100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .research-upgrading span { animation: none; } }
+.research-sources-answer { margin-block-start: .8rem; padding-block-start: .6rem; border-block-start: 1px solid var(--line); }
+.research-sources-answer summary { cursor: pointer; color: var(--soft); font-size: .85rem; }
+.research-sources-answer[open] summary { margin-block-end: .4rem; }

@@ -4,6 +4,7 @@ import {RecordContext} from '../components/RecordContext'
 import {ResearchHeader} from '../components/ResearchDesign'
 import {EmptyState,ErrorState,Loading} from '../components/ui'
 import {useAIAvailability,useCase,useIncident} from '../services/api'
+import {QuickStart} from '../components/QuickStart'
 import {ResearchConversation} from '../components/ResearchConversation'
 
 export default function ResearchAI(){
@@ -23,7 +24,7 @@ export default function ResearchAI(){
         {linked&&record.isSuccess&&<Link to={slug?'/incidents/'+slug:'/cve/'+cve}>Open source record →</Link>}
       </aside>
       <div className="workspace-panel">
-        {!linked?<EmptyState title="Select a record to begin">Available prompts include a technical summary, why the threat matters, or documented defensive recommendations.</EmptyState>:
+        {!linked?<QuickStart title="Start with a real record" cveHref={id=>"/ai?cve="+id} incidentHref={slug=>"/ai?incident="+slug}/>:
           record.isError?<ErrorState error={record.error} retry={()=>record.refetch()}/>:record.isPending?
             (slug?/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug):/^CVE-[0-9]{4}-[0-9]{4,24}$/.test(cve))?<Loading/>:<EmptyState title="Invalid research identifier"/>:
           <><ResearchConversation key={id} id={id} type={slug?'incident':'cve'} ready={status.data?.enabled===true}/>

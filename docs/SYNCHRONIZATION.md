@@ -1,6 +1,6 @@
 # Centralized synchronization manager
 
-`sync.py` coordinates the existing NVD, KEV, news and incident discovery engines. EPSS routine enrichment uses FIRST’s daily gzip CSV. The manager uses the existing schema-v6 archive and refuses to initialize or migrate a database. All commands below are local operator commands.
+`sync.py` coordinates the existing NVD, KEV, news and incident discovery engines. EPSS routine enrichment uses FIRST’s daily gzip CSV. The manager uses the existing current-schema archive (schema 7) and refuses to initialize or migrate a database. After a code update that raises the schema version, restart `server.py` once: it migrates the archive after a verified backup, and scheduled runs resume on their next check. All commands below are local operator commands.
 
 ## Commands and intervals
 
@@ -21,12 +21,15 @@ py -3 sync.py run --job history --start 2024-01-01 --end 2024-01-31 --max-pages 
 |---|---:|---|
 | `nvd` | 120 | One incremental window per pass, with the existing five-minute cursor overlap and per-request pacing. The first pass without a checkpoint uses a seven-day publication window. Set `--initial-days 1–30` to change it. |
 | `kev` | 360 | Validated replacement of the CISA KEV catalog, with CISA’s published catalog mirror retained. |
+| `kev-details` | 1440 | Full NVD records for every CVE NVD marks as listed in CISA KEV (`hasKev`), so exploited CVEs older than the import window are complete. |
 | `epss` | 1440 | One bounded gzip download per normal pass, joined to existing CVE IDs. Transient errors can trigger bounded retries. |
 | `news` | 30 | Enabled public feeds, with conditional requests where supported and independent provider outcomes. |
 | `incidents` | 360 | Advisory discovery for configured providers. Candidates remain subject to review and explicit publication. |
 | `health` | 1440 | Read-only SQLite quick check, schema version and foreign-key check. |
 | `backup` | 1440 | SQLite Backup API snapshot verified for version, counts, quick check, integrity and foreign keys. Default retention is the latest seven manager snapshots. |
 | `history` | Disabled | Opt in with an inclusive range and page cap. Each committed page advances the existing SQLite cursor. |
+
+A failed or partial job is retried sooner than its interval: after 15 minutes, then 30, 60 and so on, never later than the job's normal interval. A successful run resets the backoff.
 
 The scheduler enforces minimum intervals of 120 minutes for NVD and history, 1,440 for EPSS, 30 for news, and 60 for KEV and discovery. History requires both `--job history` and a positive `--interval history=MINUTES` to run through `due`. Rerun the same range to resume. `--backup-keep` accepts 1–100. Set `TC_BACKUP_DIR` to a directory with enough capacity for a new snapshot before retention prunes older ones. Retention covers only the manager’s per-archive backup filenames and leaves migration backups separate.
 

@@ -1,0 +1,1424 @@
+{
+ "source": "Natural Earth 1:110m Admin 0 countries (public domain) with added name variants",
+ "countries": [
+  {
+   "iso": "AE",
+   "name": "United Arab Emirates",
+   "aliases": [
+    "United Arab Emirates",
+    "UAE"
+   ]
+  },
+  {
+   "iso": "AF",
+   "name": "Afghanistan",
+   "aliases": [
+    "Afghanistan",
+    "Islamic State of Afghanistan"
+   ]
+  },
+  {
+   "iso": "AL",
+   "name": "Albania",
+   "aliases": [
+    "Albania",
+    "Republic of Albania"
+   ]
+  },
+  {
+   "iso": "AM",
+   "name": "Armenia",
+   "aliases": [
+    "Armenia",
+    "Republic of Armenia"
+   ]
+  },
+  {
+   "iso": "AO",
+   "name": "Angola",
+   "aliases": [
+    "Angola",
+    "People's Republic of Angola"
+   ]
+  },
+  {
+   "iso": "AR",
+   "name": "Argentina",
+   "aliases": [
+    "Argentina",
+    "Argentine Republic"
+   ]
+  },
+  {
+   "iso": "AT",
+   "name": "Austria",
+   "aliases": [
+    "Austria",
+    "Republic of Austria"
+   ]
+  },
+  {
+   "iso": "AU",
+   "name": "Australia",
+   "aliases": [
+    "Australia",
+    "Commonwealth of Australia"
+   ]
+  },
+  {
+   "iso": "AZ",
+   "name": "Azerbaijan",
+   "aliases": [
+    "Azerbaijan",
+    "Republic of Azerbaijan"
+   ]
+  },
+  {
+   "iso": "BA",
+   "name": "Bosnia and Herzegovina",
+   "aliases": [
+    "Bosnia and Herz.",
+    "Bosnia and Herzegovina",
+    "Bosnia"
+   ]
+  },
+  {
+   "iso": "BD",
+   "name": "Bangladesh",
+   "aliases": [
+    "Bangladesh",
+    "People's Republic of Bangladesh"
+   ]
+  },
+  {
+   "iso": "BE",
+   "name": "Belgium",
+   "aliases": [
+    "Belgium",
+    "Kingdom of Belgium"
+   ]
+  },
+  {
+   "iso": "BF",
+   "name": "Burkina Faso",
+   "aliases": [
+    "Burkina Faso"
+   ]
+  },
+  {
+   "iso": "BG",
+   "name": "Bulgaria",
+   "aliases": [
+    "Bulgaria",
+    "Republic of Bulgaria"
+   ]
+  },
+  {
+   "iso": "BI",
+   "name": "Burundi",
+   "aliases": [
+    "Burundi",
+    "Republic of Burundi"
+   ]
+  },
+  {
+   "iso": "BJ",
+   "name": "Benin",
+   "aliases": [
+    "Benin",
+    "Republic of Benin"
+   ]
+  },
+  {
+   "iso": "BN",
+   "name": "Brunei Darussalam",
+   "aliases": [
+    "Brunei",
+    "Brunei Darussalam",
+    "Negara Brunei Darussalam"
+   ]
+  },
+  {
+   "iso": "BO",
+   "name": "Bolivia",
+   "aliases": [
+    "Bolivia",
+    "Plurinational State of Bolivia"
+   ]
+  },
+  {
+   "iso": "BR",
+   "name": "Brazil",
+   "aliases": [
+    "Brazil",
+    "Federative Republic of Brazil"
+   ]
+  },
+  {
+   "iso": "BS",
+   "name": "Bahamas",
+   "aliases": [
+    "Bahamas",
+    "The Bahamas",
+    "Commonwealth of the Bahamas",
+    "Bahamas, The"
+   ]
+  },
+  {
+   "iso": "BT",
+   "name": "Bhutan",
+   "aliases": [
+    "Bhutan",
+    "Kingdom of Bhutan"
+   ]
+  },
+  {
+   "iso": "BW",
+   "name": "Botswana",
+   "aliases": [
+    "Botswana",
+    "Republic of Botswana"
+   ]
+  },
+  {
+   "iso": "BY",
+   "name": "Belarus",
+   "aliases": [
+    "Belarus",
+    "Republic of Belarus"
+   ]
+  },
+  {
+   "iso": "BZ",
+   "name": "Belize",
+   "aliases": [
+    "Belize"
+   ]
+  },
+  {
+   "iso": "CA",
+   "name": "Canada",
+   "aliases": [
+    "Canada"
+   ]
+  },
+  {
+   "iso": "CD",
+   "name": "Democratic Republic of the Congo",
+   "aliases": [
+    "Dem. Rep. Congo",
+    "Democratic Republic of the Congo",
+    "Congo, Dem. Rep.",
+    "DR Congo",
+    "DRC"
+   ]
+  },
+  {
+   "iso": "CF",
+   "name": "Central African Republic",
+   "aliases": [
+    "Central African Rep.",
+    "Central African Republic"
+   ]
+  },
+  {
+   "iso": "CG",
+   "name": "Republic of the Congo",
+   "aliases": [
+    "Congo",
+    "Republic of the Congo",
+    "Congo, Rep."
+   ]
+  },
+  {
+   "iso": "CH",
+   "name": "Switzerland",
+   "aliases": [
+    "Switzerland",
+    "Swiss Confederation"
+   ]
+  },
+  {
+   "iso": "CI",
+   "name": "Ivory Coast",
+   "aliases": [
+    "Côte d'Ivoire",
+    "Ivory Coast",
+    "Republic of Ivory Coast",
+    "Cote d'Ivoire"
+   ]
+  },
+  {
+   "iso": "CL",
+   "name": "Chile",
+   "aliases": [
+    "Chile",
+    "Republic of Chile"
+   ]
+  },
+  {
+   "iso": "CM",
+   "name": "Cameroon",
+   "aliases": [
+    "Cameroon",
+    "Republic of Cameroon"
+   ]
+  },
+  {
+   "iso": "CN",
+   "name": "China",
+   "aliases": [
+    "China",
+    "People's Republic of China"
+   ]
+  },
+  {
+   "iso": "CO",
+   "name": "Colombia",
+   "aliases": [
+    "Colombia",
+    "Republic of Colombia"
+   ]
+  },
+  {
+   "iso": "CR",
+   "name": "Costa Rica",
+   "aliases": [
+    "Costa Rica",
+    "Republic of Costa Rica"
+   ]
+  },
+  {
+   "iso": "CU",
+   "name": "Cuba",
+   "aliases": [
+    "Cuba",
+    "Republic of Cuba"
+   ]
+  },
+  {
+   "iso": "CY",
+   "name": "Cyprus",
+   "aliases": [
+    "Cyprus",
+    "Republic of Cyprus"
+   ]
+  },
+  {
+   "iso": "CZ",
+   "name": "Czech Republic",
+   "aliases": [
+    "Czechia",
+    "Czech Republic"
+   ]
+  },
+  {
+   "iso": "DE",
+   "name": "Germany",
+   "aliases": [
+    "Germany",
+    "Federal Republic of Germany"
+   ]
+  },
+  {
+   "iso": "DJ",
+   "name": "Djibouti",
+   "aliases": [
+    "Djibouti",
+    "Republic of Djibouti"
+   ]
+  },
+  {
+   "iso": "DK",
+   "name": "Denmark",
+   "aliases": [
+    "Denmark",
+    "Kingdom of Denmark"
+   ]
+  },
+  {
+   "iso": "DO",
+   "name": "Dominican Republic",
+   "aliases": [
+    "Dominican Rep.",
+    "Dominican Republic"
+   ]
+  },
+  {
+   "iso": "DZ",
+   "name": "Algeria",
+   "aliases": [
+    "Algeria",
+    "People's Democratic Republic of Algeria"
+   ]
+  },
+  {
+   "iso": "EC",
+   "name": "Ecuador",
+   "aliases": [
+    "Ecuador",
+    "Republic of Ecuador"
+   ]
+  },
+  {
+   "iso": "EE",
+   "name": "Estonia",
+   "aliases": [
+    "Estonia",
+    "Republic of Estonia"
+   ]
+  },
+  {
+   "iso": "EG",
+   "name": "Egypt",
+   "aliases": [
+    "Egypt",
+    "Arab Republic of Egypt",
+    "Egypt, Arab Rep."
+   ]
+  },
+  {
+   "iso": "EH",
+   "name": "Western Sahara",
+   "aliases": [
+    "W. Sahara",
+    "Western Sahara",
+    "Sahrawi Arab Democratic Republic"
+   ]
+  },
+  {
+   "iso": "ER",
+   "name": "Eritrea",
+   "aliases": [
+    "Eritrea",
+    "State of Eritrea"
+   ]
+  },
+  {
+   "iso": "ES",
+   "name": "Spain",
+   "aliases": [
+    "Spain",
+    "Kingdom of Spain"
+   ]
+  },
+  {
+   "iso": "ET",
+   "name": "Ethiopia",
+   "aliases": [
+    "Ethiopia",
+    "Federal Democratic Republic of Ethiopia"
+   ]
+  },
+  {
+   "iso": "FI",
+   "name": "Finland",
+   "aliases": [
+    "Finland",
+    "Republic of Finland"
+   ]
+  },
+  {
+   "iso": "FJ",
+   "name": "Fiji",
+   "aliases": [
+    "Fiji",
+    "Republic of Fiji"
+   ]
+  },
+  {
+   "iso": "FK",
+   "name": "Falkland Islands / Malvinas",
+   "aliases": [
+    "Falkland Is.",
+    "Falkland Islands / Malvinas",
+    "Falkland Islands"
+   ]
+  },
+  {
+   "iso": "FR",
+   "name": "France",
+   "aliases": [
+    "France",
+    "French Republic"
+   ]
+  },
+  {
+   "iso": "GA",
+   "name": "Gabon",
+   "aliases": [
+    "Gabon",
+    "Gabonese Republic"
+   ]
+  },
+  {
+   "iso": "GB",
+   "name": "United Kingdom",
+   "aliases": [
+    "United Kingdom",
+    "United Kingdom of Great Britain and Northern Ireland",
+    "UK",
+    "U.K.",
+    "Britain",
+    "Great Britain",
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland"
+   ]
+  },
+  {
+   "iso": "GE",
+   "name": "Georgia",
+   "aliases": [
+    "Georgia"
+   ]
+  },
+  {
+   "iso": "GH",
+   "name": "Ghana",
+   "aliases": [
+    "Ghana",
+    "Republic of Ghana"
+   ]
+  },
+  {
+   "iso": "GL",
+   "name": "Greenland",
+   "aliases": [
+    "Greenland"
+   ]
+  },
+  {
+   "iso": "GM",
+   "name": "The Gambia",
+   "aliases": [
+    "Gambia",
+    "The Gambia",
+    "Republic of the Gambia",
+    "Gambia, The"
+   ]
+  },
+  {
+   "iso": "GN",
+   "name": "Guinea",
+   "aliases": [
+    "Guinea",
+    "Republic of Guinea"
+   ]
+  },
+  {
+   "iso": "GQ",
+   "name": "Equatorial Guinea",
+   "aliases": [
+    "Eq. Guinea",
+    "Equatorial Guinea",
+    "Republic of Equatorial Guinea"
+   ]
+  },
+  {
+   "iso": "GR",
+   "name": "Greece",
+   "aliases": [
+    "Greece",
+    "Hellenic Republic"
+   ]
+  },
+  {
+   "iso": "GT",
+   "name": "Guatemala",
+   "aliases": [
+    "Guatemala",
+    "Republic of Guatemala"
+   ]
+  },
+  {
+   "iso": "GW",
+   "name": "Guinea-Bissau",
+   "aliases": [
+    "Guinea-Bissau",
+    "Republic of Guinea-Bissau"
+   ]
+  },
+  {
+   "iso": "GY",
+   "name": "Guyana",
+   "aliases": [
+    "Guyana",
+    "Co-operative Republic of Guyana"
+   ]
+  },
+  {
+   "iso": "HN",
+   "name": "Honduras",
+   "aliases": [
+    "Honduras",
+    "Republic of Honduras"
+   ]
+  },
+  {
+   "iso": "HR",
+   "name": "Croatia",
+   "aliases": [
+    "Croatia",
+    "Republic of Croatia"
+   ]
+  },
+  {
+   "iso": "HT",
+   "name": "Haiti",
+   "aliases": [
+    "Haiti",
+    "Republic of Haiti"
+   ]
+  },
+  {
+   "iso": "HU",
+   "name": "Hungary",
+   "aliases": [
+    "Hungary",
+    "Republic of Hungary"
+   ]
+  },
+  {
+   "iso": "ID",
+   "name": "Indonesia",
+   "aliases": [
+    "Indonesia",
+    "Republic of Indonesia"
+   ]
+  },
+  {
+   "iso": "IE",
+   "name": "Ireland",
+   "aliases": [
+    "Ireland"
+   ]
+  },
+  {
+   "iso": "IL",
+   "name": "Israel",
+   "aliases": [
+    "Israel",
+    "State of Israel"
+   ]
+  },
+  {
+   "iso": "IN",
+   "name": "India",
+   "aliases": [
+    "India",
+    "Republic of India"
+   ]
+  },
+  {
+   "iso": "IQ",
+   "name": "Iraq",
+   "aliases": [
+    "Iraq",
+    "Republic of Iraq"
+   ]
+  },
+  {
+   "iso": "IR",
+   "name": "Iran",
+   "aliases": [
+    "Iran",
+    "Islamic Republic of Iran",
+    "Iran, Islamic Rep."
+   ]
+  },
+  {
+   "iso": "IS",
+   "name": "Iceland",
+   "aliases": [
+    "Iceland",
+    "Republic of Iceland"
+   ]
+  },
+  {
+   "iso": "IT",
+   "name": "Italy",
+   "aliases": [
+    "Italy",
+    "Italian Republic"
+   ]
+  },
+  {
+   "iso": "JM",
+   "name": "Jamaica",
+   "aliases": [
+    "Jamaica"
+   ]
+  },
+  {
+   "iso": "JO",
+   "name": "Jordan",
+   "aliases": [
+    "Jordan",
+    "Hashemite Kingdom of Jordan"
+   ]
+  },
+  {
+   "iso": "JP",
+   "name": "Japan",
+   "aliases": [
+    "Japan"
+   ]
+  },
+  {
+   "iso": "KE",
+   "name": "Kenya",
+   "aliases": [
+    "Kenya",
+    "Republic of Kenya"
+   ]
+  },
+  {
+   "iso": "KG",
+   "name": "Kyrgyzstan",
+   "aliases": [
+    "Kyrgyzstan",
+    "Kyrgyz Republic"
+   ]
+  },
+  {
+   "iso": "KH",
+   "name": "Cambodia",
+   "aliases": [
+    "Cambodia",
+    "Kingdom of Cambodia"
+   ]
+  },
+  {
+   "iso": "KP",
+   "name": "North Korea",
+   "aliases": [
+    "North Korea",
+    "Dem. Rep. Korea",
+    "Democratic People's Republic of Korea",
+    "Korea, Dem. Rep.",
+    "DPRK"
+   ]
+  },
+  {
+   "iso": "KR",
+   "name": "South Korea",
+   "aliases": [
+    "South Korea",
+    "Republic of Korea",
+    "Korea, Rep."
+   ]
+  },
+  {
+   "iso": "KW",
+   "name": "Kuwait",
+   "aliases": [
+    "Kuwait",
+    "State of Kuwait"
+   ]
+  },
+  {
+   "iso": "KZ",
+   "name": "Kazakhstan",
+   "aliases": [
+    "Kazakhstan",
+    "Republic of Kazakhstan"
+   ]
+  },
+  {
+   "iso": "LA",
+   "name": "Laos",
+   "aliases": [
+    "Laos",
+    "Lao PDR",
+    "Lao People's Democratic Republic"
+   ]
+  },
+  {
+   "iso": "LB",
+   "name": "Lebanon",
+   "aliases": [
+    "Lebanon",
+    "Lebanese Republic"
+   ]
+  },
+  {
+   "iso": "LK",
+   "name": "Sri Lanka",
+   "aliases": [
+    "Sri Lanka",
+    "Democratic Socialist Republic of Sri Lanka"
+   ]
+  },
+  {
+   "iso": "LR",
+   "name": "Liberia",
+   "aliases": [
+    "Liberia",
+    "Republic of Liberia"
+   ]
+  },
+  {
+   "iso": "LS",
+   "name": "Lesotho",
+   "aliases": [
+    "Lesotho",
+    "Kingdom of Lesotho"
+   ]
+  },
+  {
+   "iso": "LT",
+   "name": "Lithuania",
+   "aliases": [
+    "Lithuania",
+    "Republic of Lithuania"
+   ]
+  },
+  {
+   "iso": "LU",
+   "name": "Luxembourg",
+   "aliases": [
+    "Luxembourg",
+    "Grand Duchy of Luxembourg"
+   ]
+  },
+  {
+   "iso": "LV",
+   "name": "Latvia",
+   "aliases": [
+    "Latvia",
+    "Republic of Latvia"
+   ]
+  },
+  {
+   "iso": "LY",
+   "name": "Libya",
+   "aliases": [
+    "Libya"
+   ]
+  },
+  {
+   "iso": "MA",
+   "name": "Morocco",
+   "aliases": [
+    "Morocco",
+    "Kingdom of Morocco"
+   ]
+  },
+  {
+   "iso": "MD",
+   "name": "Moldova",
+   "aliases": [
+    "Moldova",
+    "Republic of Moldova"
+   ]
+  },
+  {
+   "iso": "ME",
+   "name": "Montenegro",
+   "aliases": [
+    "Montenegro"
+   ]
+  },
+  {
+   "iso": "MG",
+   "name": "Madagascar",
+   "aliases": [
+    "Madagascar",
+    "Republic of Madagascar"
+   ]
+  },
+  {
+   "iso": "MK",
+   "name": "Macedonia",
+   "aliases": [
+    "North Macedonia",
+    "Republic of North Macedonia",
+    "Macedonia"
+   ]
+  },
+  {
+   "iso": "ML",
+   "name": "Mali",
+   "aliases": [
+    "Mali",
+    "Republic of Mali"
+   ]
+  },
+  {
+   "iso": "MM",
+   "name": "Myanmar",
+   "aliases": [
+    "Myanmar",
+    "Republic of the Union of Myanmar",
+    "Burma"
+   ]
+  },
+  {
+   "iso": "MN",
+   "name": "Mongolia",
+   "aliases": [
+    "Mongolia"
+   ]
+  },
+  {
+   "iso": "MR",
+   "name": "Mauritania",
+   "aliases": [
+    "Mauritania",
+    "Islamic Republic of Mauritania"
+   ]
+  },
+  {
+   "iso": "MW",
+   "name": "Malawi",
+   "aliases": [
+    "Malawi",
+    "Republic of Malawi"
+   ]
+  },
+  {
+   "iso": "MX",
+   "name": "Mexico",
+   "aliases": [
+    "Mexico",
+    "United Mexican States"
+   ]
+  },
+  {
+   "iso": "MY",
+   "name": "Malaysia",
+   "aliases": [
+    "Malaysia"
+   ]
+  },
+  {
+   "iso": "MZ",
+   "name": "Mozambique",
+   "aliases": [
+    "Mozambique",
+    "Republic of Mozambique"
+   ]
+  },
+  {
+   "iso": "NA",
+   "name": "Namibia",
+   "aliases": [
+    "Namibia",
+    "Republic of Namibia"
+   ]
+  },
+  {
+   "iso": "NC",
+   "name": "New Caledonia",
+   "aliases": [
+    "New Caledonia"
+   ]
+  },
+  {
+   "iso": "NE",
+   "name": "Niger",
+   "aliases": [
+    "Niger",
+    "Republic of Niger"
+   ]
+  },
+  {
+   "iso": "NG",
+   "name": "Nigeria",
+   "aliases": [
+    "Nigeria",
+    "Federal Republic of Nigeria"
+   ]
+  },
+  {
+   "iso": "NI",
+   "name": "Nicaragua",
+   "aliases": [
+    "Nicaragua",
+    "Republic of Nicaragua"
+   ]
+  },
+  {
+   "iso": "NL",
+   "name": "Netherlands",
+   "aliases": [
+    "Netherlands",
+    "Kingdom of the Netherlands"
+   ]
+  },
+  {
+   "iso": "NO",
+   "name": "Norway",
+   "aliases": [
+    "Norway",
+    "Kingdom of Norway"
+   ]
+  },
+  {
+   "iso": "NP",
+   "name": "Nepal",
+   "aliases": [
+    "Nepal"
+   ]
+  },
+  {
+   "iso": "NZ",
+   "name": "New Zealand",
+   "aliases": [
+    "New Zealand"
+   ]
+  },
+  {
+   "iso": "OM",
+   "name": "Oman",
+   "aliases": [
+    "Oman",
+    "Sultanate of Oman"
+   ]
+  },
+  {
+   "iso": "PA",
+   "name": "Panama",
+   "aliases": [
+    "Panama",
+    "Republic of Panama"
+   ]
+  },
+  {
+   "iso": "PE",
+   "name": "Peru",
+   "aliases": [
+    "Peru",
+    "Republic of Peru"
+   ]
+  },
+  {
+   "iso": "PG",
+   "name": "Papua New Guinea",
+   "aliases": [
+    "Papua New Guinea",
+    "Independent State of Papua New Guinea"
+   ]
+  },
+  {
+   "iso": "PH",
+   "name": "Philippines",
+   "aliases": [
+    "Philippines",
+    "Republic of the Philippines"
+   ]
+  },
+  {
+   "iso": "PK",
+   "name": "Pakistan",
+   "aliases": [
+    "Pakistan",
+    "Islamic Republic of Pakistan"
+   ]
+  },
+  {
+   "iso": "PL",
+   "name": "Poland",
+   "aliases": [
+    "Poland",
+    "Republic of Poland"
+   ]
+  },
+  {
+   "iso": "PR",
+   "name": "Puerto Rico",
+   "aliases": [
+    "Puerto Rico",
+    "Commonwealth of Puerto Rico"
+   ]
+  },
+  {
+   "iso": "PS",
+   "name": "Palestine",
+   "aliases": [
+    "Palestine",
+    "West Bank and Gaza",
+    "Palestine (West Bank and Gaza)",
+    "Palestinian Territories"
+   ]
+  },
+  {
+   "iso": "PT",
+   "name": "Portugal",
+   "aliases": [
+    "Portugal",
+    "Portuguese Republic"
+   ]
+  },
+  {
+   "iso": "PY",
+   "name": "Paraguay",
+   "aliases": [
+    "Paraguay",
+    "Republic of Paraguay"
+   ]
+  },
+  {
+   "iso": "QA",
+   "name": "Qatar",
+   "aliases": [
+    "Qatar",
+    "State of Qatar"
+   ]
+  },
+  {
+   "iso": "RO",
+   "name": "Romania",
+   "aliases": [
+    "Romania"
+   ]
+  },
+  {
+   "iso": "RS",
+   "name": "Serbia",
+   "aliases": [
+    "Serbia",
+    "Republic of Serbia"
+   ]
+  },
+  {
+   "iso": "RU",
+   "name": "Russia",
+   "aliases": [
+    "Russia",
+    "Russian Federation"
+   ]
+  },
+  {
+   "iso": "RW",
+   "name": "Rwanda",
+   "aliases": [
+    "Rwanda",
+    "Republic of Rwanda"
+   ]
+  },
+  {
+   "iso": "SA",
+   "name": "Saudi Arabia",
+   "aliases": [
+    "Saudi Arabia",
+    "Kingdom of Saudi Arabia"
+   ]
+  },
+  {
+   "iso": "SB",
+   "name": "Solomon Islands",
+   "aliases": [
+    "Solomon Is.",
+    "Solomon Islands"
+   ]
+  },
+  {
+   "iso": "SD",
+   "name": "Sudan",
+   "aliases": [
+    "Sudan",
+    "Republic of the Sudan"
+   ]
+  },
+  {
+   "iso": "SE",
+   "name": "Sweden",
+   "aliases": [
+    "Sweden",
+    "Kingdom of Sweden"
+   ]
+  },
+  {
+   "iso": "SI",
+   "name": "Slovenia",
+   "aliases": [
+    "Slovenia",
+    "Republic of Slovenia"
+   ]
+  },
+  {
+   "iso": "SK",
+   "name": "Slovakia",
+   "aliases": [
+    "Slovakia",
+    "Slovak Republic"
+   ]
+  },
+  {
+   "iso": "SL",
+   "name": "Sierra Leone",
+   "aliases": [
+    "Sierra Leone",
+    "Republic of Sierra Leone"
+   ]
+  },
+  {
+   "iso": "SN",
+   "name": "Senegal",
+   "aliases": [
+    "Senegal",
+    "Republic of Senegal"
+   ]
+  },
+  {
+   "iso": "SO",
+   "name": "Somalia",
+   "aliases": [
+    "Somalia",
+    "Federal Republic of Somalia"
+   ]
+  },
+  {
+   "iso": "SR",
+   "name": "Suriname",
+   "aliases": [
+    "Suriname",
+    "Republic of Suriname"
+   ]
+  },
+  {
+   "iso": "SS",
+   "name": "South Sudan",
+   "aliases": [
+    "S. Sudan",
+    "South Sudan",
+    "Republic of South Sudan"
+   ]
+  },
+  {
+   "iso": "SV",
+   "name": "El Salvador",
+   "aliases": [
+    "El Salvador",
+    "Republic of El Salvador"
+   ]
+  },
+  {
+   "iso": "SY",
+   "name": "Syria",
+   "aliases": [
+    "Syria",
+    "Syrian Arab Republic"
+   ]
+  },
+  {
+   "iso": "SZ",
+   "name": "Eswatini",
+   "aliases": [
+    "eSwatini",
+    "Kingdom of eSwatini",
+    "Eswatini",
+    "Swaziland"
+   ]
+  },
+  {
+   "iso": "TD",
+   "name": "Chad",
+   "aliases": [
+    "Chad",
+    "Republic of Chad"
+   ]
+  },
+  {
+   "iso": "TF",
+   "name": "French Southern and Antarctic Lands",
+   "aliases": [
+    "Fr. S. Antarctic Lands",
+    "French Southern and Antarctic Lands",
+    "Territory of the French Southern and Antarctic Lands"
+   ]
+  },
+  {
+   "iso": "TG",
+   "name": "Togo",
+   "aliases": [
+    "Togo",
+    "Togolese Republic"
+   ]
+  },
+  {
+   "iso": "TH",
+   "name": "Thailand",
+   "aliases": [
+    "Thailand",
+    "Kingdom of Thailand"
+   ]
+  },
+  {
+   "iso": "TJ",
+   "name": "Tajikistan",
+   "aliases": [
+    "Tajikistan",
+    "Republic of Tajikistan"
+   ]
+  },
+  {
+   "iso": "TL",
+   "name": "Timor-Leste",
+   "aliases": [
+    "Timor-Leste",
+    "East Timor",
+    "Democratic Republic of Timor-Leste"
+   ]
+  },
+  {
+   "iso": "TM",
+   "name": "Turkmenistan",
+   "aliases": [
+    "Turkmenistan"
+   ]
+  },
+  {
+   "iso": "TN",
+   "name": "Tunisia",
+   "aliases": [
+    "Tunisia",
+    "Republic of Tunisia"
+   ]
+  },
+  {
+   "iso": "TR",
+   "name": "Turkey",
+   "aliases": [
+    "Turkey",
+    "Republic of Turkey",
+    "Türkiye",
+    "Turkiye"
+   ]
+  },
+  {
+   "iso": "TT",
+   "name": "Trinidad and Tobago",
+   "aliases": [
+    "Trinidad and Tobago",
+    "Republic of Trinidad and Tobago"
+   ]
+  },
+  {
+   "iso": "TW",
+   "name": "Taiwan",
+   "aliases": [
+    "Taiwan"
+   ]
+  },
+  {
+   "iso": "TZ",
+   "name": "Tanzania",
+   "aliases": [
+    "Tanzania",
+    "United Republic of Tanzania"
+   ]
+  },
+  {
+   "iso": "UA",
+   "name": "Ukraine",
+   "aliases": [
+    "Ukraine"
+   ]
+  },
+  {
+   "iso": "UG",
+   "name": "Uganda",
+   "aliases": [
+    "Uganda",
+    "Republic of Uganda"
+   ]
+  },
+  {
+   "iso": "US",
+   "name": "United States",
+   "aliases": [
+    "United States of America",
+    "United States",
+    "U.S.",
+    "USA"
+   ]
+  },
+  {
+   "iso": "UY",
+   "name": "Uruguay",
+   "aliases": [
+    "Uruguay",
+    "Oriental Republic of Uruguay"
+   ]
+  },
+  {
+   "iso": "UZ",
+   "name": "Uzbekistan",
+   "aliases": [
+    "Uzbekistan",
+    "Republic of Uzbekistan"
+   ]
+  },
+  {
+   "iso": "VE",
+   "name": "Venezuela",
+   "aliases": [
+    "Venezuela",
+    "Bolivarian Republic of Venezuela",
+    "Venezuela, RB"
+   ]
+  },
+  {
+   "iso": "VN",
+   "name": "Vietnam",
+   "aliases": [
+    "Vietnam",
+    "Socialist Republic of Vietnam",
+    "Viet Nam"
+   ]
+  },
+  {
+   "iso": "VU",
+   "name": "Vanuatu",
+   "aliases": [
+    "Vanuatu",
+    "Republic of Vanuatu"
+   ]
+  },
+  {
+   "iso": "XK",
+   "name": "Kosovo",
+   "aliases": [
+    "Kosovo",
+    "Republic of Kosovo"
+   ]
+  },
+  {
+   "iso": "YE",
+   "name": "Yemen",
+   "aliases": [
+    "Yemen",
+    "Republic of Yemen",
+    "Yemen, Rep."
+   ]
+  },
+  {
+   "iso": "ZA",
+   "name": "South Africa",
+   "aliases": [
+    "South Africa",
+    "Republic of South Africa"
+   ]
+  },
+  {
+   "iso": "ZM",
+   "name": "Zambia",
+   "aliases": [
+    "Zambia",
+    "Republic of Zambia"
+   ]
+  },
+  {
+   "iso": "ZW",
+   "name": "Zimbabwe",
+   "aliases": [
+    "Zimbabwe",
+    "Republic of Zimbabwe"
+   ]
+  }
+ ]
+}

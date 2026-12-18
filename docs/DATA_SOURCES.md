@@ -39,3 +39,19 @@ Actual bounded sync against the application database completed 5 December 2026. 
 `python news_admin.py sources` reports the persisted endpoint, access note, enabled state, attempt/success times, failure detail and stored-item count. `python news_admin.py sync` runs one bounded pass over enabled providers only. CISA remains blocked in both the news and incident-discovery records; those are separate adapters and their attempt timestamps must not be conflated.
 
 The actual 5 December result is a snapshot, not an availability guarantee. A provider returning a valid feed does not grant permission to mirror its content. Before hosted redistribution, recheck current publisher terms, feed quotas, retention rules and attribution requirements.
+
+## Threat Map sources
+
+The `/threat-map` page (module `threat_map.py`) combines:
+
+| Source | Used for | Refresh | Terms |
+|---|---|---|---|
+| MITRE ATT&CK Enterprise STIX (GitHub `mitre-attack/attack-stix-data`) | Campaigns, attributed groups, malware and tools; countries named as targets in campaign descriptions | 3 days | ATT&CK terms of use, attribution |
+| MISP galaxy `threat-actor` cluster | Suspected victim countries (from the CFR Cyber Operations Tracker), suspected sponsor, references | 24 h | CC0 / BSD-2-Clause |
+| FIRST team directory API | Member CSIRTs per country, public contact details | 24 h | Public FIRST API |
+| abuse.ch ThreatFox API (optional) | Malware families and tags in IOC submissions, last 7 days | 1 h | Needs a free Auth-Key in `TC_ABUSECH_AUTH_KEY` |
+| CISA KEV, FIRST EPSS, published case files | Exploited vulnerabilities and weakness types; case-file attacks with attribution and response | Existing sync jobs | As above |
+
+Downloads are reduced and stored in `<TC_DB>.threatmap.json` beside the database; no schema change. Each source is validated (minimum record counts) and a failed or invalid download keeps the previous snapshot. The `threatmap` job in `sync.py` (hourly check, each source on its own interval) refreshes it in production; the local server also refreshes due sources in the background when the page is opened. Since 21 October 2026 abuse.ch file exports and APIs require an Auth-Key, so ThreatFox is off until one is configured.
+
+Limits: country matching is text matching on source names and descriptions, restricted to sentences describing targets and skipping origin forms such as "Russia's" or "China-nexus"; ambiguous names (Georgia, Jordan, Chad, Niger, Guinea, Turkey, Congo, Dominica, Wales) are matched only in structured fields. CFR victim lists are reported suspicions. FIRST does not flag national teams; a team is marked as having a national or government role only when its own listing says so. The map shows documented reporting, not network telemetry.

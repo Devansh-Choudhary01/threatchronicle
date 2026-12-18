@@ -17,7 +17,8 @@ export const caseFile = z.object({...fields, status:text, source_url:z.string(),
   weaknesses:z.array(z.string()), references:z.array(reference), affected_cpes:z.array(z.string()),
   affected_versions:z.array(z.object({criteria:z.string(),versionStartIncluding:text,versionStartExcluding:text,versionEndIncluding:text,versionEndExcluding:text})).optional(),
   epss:z.object({score:z.number().min(0).max(1),percentile:z.number().min(0).max(1),date:text}).nullable(),
-  kev:z.object({vulnerabilityName:text,dateAdded:text,requiredAction:text,vendorProject:text,product:text}).nullable()
+  kev:z.object({vulnerabilityName:text,dateAdded:text,requiredAction:text,vendorProject:text,product:text,
+    dueDate:text,knownRansomwareCampaignUse:text,shortDescription:text,notes:text,cwes:z.array(z.string()).nullish()}).nullable()
 })
 const source = z.object({name:z.string(),last_attempt:text,last_success:text,status:z.string(),detail:text,processed:count.nullish()})
 const historicalImport = z.object({
@@ -54,7 +55,8 @@ export const newsItem=z.object({
   id:z.string().regex(/^[a-f0-9]{64}$/),source_id:z.string(),publisher:z.string(),
   canonical_url:z.string().url(),title:z.string().min(1).max(500),
   published_at:text.nullable(),source_updated_at:text.nullable(),retrieved_at:z.string(),revision:count,
-  categories:z.array(z.string())
+  categories:z.array(z.string()),
+  image_url:z.string().url().nullable().optional()
 })
 export const newsResults=z.object({items:z.array(newsItem),total:count,page:count,limit:count})
 const newsSource=z.object({
@@ -98,7 +100,9 @@ export const incidentSummary=z.object({
   id:z.string(),slug:z.string(),title:z.string(),category:z.string(),
   occurrence_start:text,occurrence_end:text,date_precision:incidentDatePrecision,disclosed_on:text,
   editorial_summary:z.string(),verification_status:z.enum(['reviewed','mixed','contested']),
-  published_at:z.string(),revision:count,aliases:z.array(z.string()),related_cve_count:count
+  published_at:z.string(),revision:count,aliases:z.array(z.string()),related_cve_count:count,
+  sources:z.array(z.object({organization:z.string(),url:z.string()})).optional(),
+  chronology_date:text.optional(),chronology_basis:z.enum(['occurrence','first_documented','unknown']).optional()
 })
 export const incidentDetail=incidentSummary.extend({
   narrative:z.string(),status:z.literal('published'),created_at:z.string(),updated_at:z.string(),
@@ -181,7 +185,9 @@ export function useNews(params:URLSearchParams,enabled=true){
   const query=new URLSearchParams(params)
   query.sort()
   return useQuery({queryKey:['news',query.toString()],enabled,
-    queryFn:({signal})=>read('/api/news?'+query,newsResults,signal)})
+    queryFn:({signal})=>read('/api/news?'+query,newsResults,signal),
+    // News syncs every 30 minutes; re-read while open so new stories and their images appear.
+    refetchInterval:300_000,refetchIntervalInBackground:false})
 }
 export function useNewsCoverage(){
   return useQuery({queryKey:['news-coverage'],queryFn:({signal})=>read('/api/news/coverage',newsCoverage,signal),
@@ -244,8 +250,21 @@ export function useHistory(params:URLSearchParams,enabled:boolean){
 export function useMilestones(params:URLSearchParams,enabled:boolean){
   return useQuery({queryKey:['milestones',params.toString()],enabled,queryFn:({signal})=>read('/api/history/milestones?'+params,milestones,signal)})
 }
-export async function askResearch(input:{record_type:'cve'|'incident',record_id:string,question:string,
-  prior_turns:{question:string,answer:string}[]},signal:AbortSignal){
+type ResearchQuestion={record_type:'cve'|'incident',record_id:string,question:string,
+  prior_turns:{question:string,answer:string}[]}
+
+/** Instant answer quoted from the stored record and its cited sources. No model is called. */
+export async function askQuick(input:ResearchQuestion,signal:AbortSignal){
+  const response=await fetch('/api/ai/quick',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+    body:JSON.stringify(input),signal})
+  if(!response.ok){
+    const body=await response.json().catch(()=>null)
+    throw new Error(typeof body?.error==='string'?body.error:'research_unavailable')
+  }
+  return aiResearchResult.parse(await response.json())
+}
+
+export async function askResearch(input:ResearchQuestion,signal:AbortSignal){
   const response=await fetch('/api/ai/conversation',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
     body:JSON.stringify(input),signal})
   if(!response.ok){
@@ -253,6 +272,5 @@ export async function askResearch(input:{record_type:'cve'|'incident',record_id:
     throw new Error(typeof body?.error==='string'?body.error:'research_unavailable')
   }
   const result=aiResearchResult.parse(await response.json())
-  if(result.classification!=='ai-generated')throw new Error('research_unavailable')
   return result
 }

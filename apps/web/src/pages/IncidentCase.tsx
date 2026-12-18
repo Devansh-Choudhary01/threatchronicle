@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useEffect,useState} from 'react'
 import {Link,useParams} from 'react-router-dom'
 import {useQuery,useQueryClient} from '@tanstack/react-query'
 import {ArrowLeft,Bookmark,Check,Download,Link2,BookOpen} from 'lucide-react'
@@ -6,9 +6,9 @@ import {Button,Failure,Loading,ReadingProgress,AnimatedDetails} from '../compone
 import {useIncident,type IncidentClaim,type IncidentEvidence} from '../services/api'
 import {download,removeIncident,savedIncidents,saveIncident} from '../services/library'
 import {incidentDate,incidentDateRange,verificationLabel} from '../lib/incident'
-import {nfmt} from '../lib/evidence'
+import {nfmt,safeUrl} from '../lib/evidence'
 import {AIResearchPanel} from '../components/AIResearchPanel'
-import {caseCover,CoverArt} from '../components/ResearchDesign'
+import {SourceMasthead} from '../components/Thumb'
 
 const impactKinds=new Set(['organization','sector','geography','operational_impact','financial_impact','response','recovery'])
 const lessonKinds=new Set(['lesson'])
@@ -21,7 +21,7 @@ function Claim({claim}:{claim:IncidentClaim}){
 }
 function EvidenceLinks({evidence}:{evidence:IncidentEvidence[]}){
   return <ul className="incident-evidence-links">{evidence.map((source,index)=><li key={source.id}>
-    <a href={source.canonical_url} target="_blank" rel="noopener noreferrer">{source.source_organization}: {source.source_title}</a>
+    {safeUrl(source.canonical_url)?<a href={safeUrl(source.canonical_url)!} target="_blank" rel="noopener noreferrer">{source.source_organization}: {source.source_title}</a>:<span>{source.source_organization}: {source.source_title}</span>}
     {source.locator&&<small>{source.locator}</small>}
     {source.excerpt&&<blockquote>{source.excerpt}</blockquote>}
     <small>Source status: {source.verification_status} · retrieved {source.retrieved_at.slice(0,10)}{source.published_at?' · published '+source.published_at:''}</small>
@@ -36,6 +36,13 @@ export default function IncidentCase(){
   const [busy,setBusy]=useState(false)
   const [reading,setReading]=useState(false)
   const [message,setMessage]=useState('')
+  const loadedTitle=incident.data?.title
+  const loadedSummary=incident.data?.editorial_summary
+  useEffect(()=>{
+    if(!loadedTitle)return
+    document.title=loadedTitle+' · ThreatChronicle'
+    document.head.querySelector('meta[name="description"]')?.setAttribute('content',(loadedSummary||'').slice(0,300))
+  },[loadedTitle,loadedSummary])
   if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))return <div className="empty"><h1>Invalid incident identifier</h1><Link to="/chronicle">Open the incident archive</Link></div>
   if(incident.error)return <Failure error={incident.error} retry={()=>incident.refetch()}/>
   if(!incident.data)return <Loading/>
@@ -68,12 +75,12 @@ export default function IncidentCase(){
   return <>{reading&&<ReadingProgress/>}
     <Link className="back" to="/chronicle"><ArrowLeft size={15}/>Cyberattack Chronicle</Link>
     <header className="incident-case-head">
-      <CoverArt variant={caseCover(item.category)} className="investigation-cover"/>
       <div className="kicker">Evidence-backed incident investigation · revision {item.revision}</div>
       <div className="incident-case-meta"><span>{item.category}</span><span>{incidentDateRange(item.occurrence_start,item.occurrence_end,item.date_precision)}</span>
         <span>Public disclosure: {incidentDate(item.disclosed_on,'day')}</span></div>
       <h1>{item.title}</h1>
       <p>{item.editorial_summary}</p>
+      <SourceMasthead variant="page" sources={item.evidence.filter(source=>source.verification_status!=='disputed').map(source=>({organization:source.source_organization,url:source.canonical_url}))}/>
       <div className="incident-case-actions">
         <Button asChild><Link to={'/threat-dna?incident='+slug}>Explore relationships</Link></Button>
         <Button asChild><Link to={'/studio?incident='+slug}>Open PDF Studio</Link></Button>

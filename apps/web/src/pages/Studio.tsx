@@ -2,11 +2,12 @@ import {useState} from 'react'
 import {useSearchParams} from 'react-router-dom'
 import {Download} from 'lucide-react'
 import {RecordContext} from '../components/RecordContext'
-import {CoverArt,ResearchHeader} from '../components/ResearchDesign'
+import {ResearchHeader} from '../components/ResearchDesign'
 import {Button,EmptyState,ErrorState,Loading} from '../components/ui'
 import {cveId,useCase,useIncident,useAIAvailability,useAIResearch,type CaseFile,type Incident,type AIResearchResult} from '../services/api'
 import {download} from '../services/library'
 import {investigationReport,vulnerabilityReport} from '../lib/reportSections'
+import {QuickStart} from '../components/QuickStart'
 import {probability,safeUrl} from '../lib/evidence'
 
 type RecordEntry={id:string,record:CaseFile|Incident}
@@ -92,7 +93,7 @@ function ReportEditor({records}:{records:RecordEntry[]}){
       <p role="status">{message}</p>
     </aside>
     <article className="report-preview" aria-label="Report content preview">
-      <header><CoverArt variant="report"/><div><span className="kicker">{records.length===1?report.label:`${records.length} archive records`}</span><h2>{records.length===1?report.title:'Research dossier'}</h2>
+      <header><div><span className="kicker">{records.length===1?report.label:`${records.length} archive records`}</span><h2>{records.length===1?report.title:'Research dossier'}</h2>
         <p>{generated?'Last export '+generated.slice(0,19).replace('T',' ')+' UTC':'Source-attributed report preview'}</p></div></header>
       {!output.some(item=>item.sections.length)&&<EmptyState title="Select a section to preview"/>}
       {output.map((item,index)=><div className="report-chapter" key={records[index].id}>
@@ -132,6 +133,6 @@ export default function Studio(){
     </section>}
     {valid&&(selected.isError?<ErrorState error={selected.error} retry={()=>selected.refetch()}/>:selected.isPending?<Loading/>:null)}
     {records.length?<ReportEditor key={JSON.stringify(records.map(item=>item.id))} records={records}/>:
-      !valid&&<EmptyState title={id?'Invalid report record identifier':'Choose a record to preview the report'}/>}
+      !valid&&(id?<EmptyState title="Invalid report record identifier"/>:<QuickStart title="Build a report from a real record" cveHref={cve=>'/studio?cve='+cve} incidentHref={slug=>'/studio?incident='+slug}/>)}
   </>
 }
